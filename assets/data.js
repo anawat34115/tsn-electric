@@ -37,6 +37,15 @@ const WHY = [
  ["ph-truck","บริการรวดเร็ว","ดูแลตั้งแต่สอบถาม เสนอราคา จนถึงจัดส่ง"],
  ["ph-users-three","ดูแลลูกค้าทุกกลุ่ม","ช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และโครงการ"]
 ];
+const D = {
+steel:`<path d="M24 72H90M110 72H150A28 28 0 0 0 178 44V14M24 100H90M110 100H150A56 56 0 0 0 206 44V14"/><ellipse cx="24" cy="86" rx="6" ry="14"/><ellipse cx="192" cy="14" rx="14" ry="5"/><rect class="a" x="90" y="66" width="20" height="40" rx="2"/><path class="t" d="M24 128H150M24 122v12M150 122v12"/><text x="87" y="146" text-anchor="middle">EMT / IMC</text>`,
+pvc:`<rect class="s" x="20" y="60" width="130" height="28" stroke="none"/><path d="M20 60H150M20 88H150"/><ellipse cx="20" cy="74" rx="5" ry="14"/><rect class="s" x="150" y="54" width="34" height="40"/><ellipse class="s" cx="184" cy="74" rx="6" ry="20"/><rect class="s" x="40" y="112" width="40" height="24" rx="2"/><path d="M60 112v24"/><text x="214" y="140" text-anchor="end">PVC</text>`,
+hdpe:`<path class="s" d="M25 66a95 38 0 0 0 190 0v18a95 38 0 0 1 -190 0z"/><ellipse class="p" cx="120" cy="66" rx="95" ry="38"/><ellipse class="t" cx="120" cy="66" rx="78" ry="30"/><ellipse class="t" cx="120" cy="66" rx="62" ry="24"/><ellipse cx="120" cy="66" rx="44" ry="17"/><text x="120" y="146" text-anchor="middle">HDPE</text>`,
+tray:`<polygon class="p" points="16,110 176,30 176,18 16,98"/><path class="r" d="M32 102L80 126M64 86L112 110M96 70L144 94M128 54L176 78M160 38L208 62"/><polygon class="p" points="64,134 224,54 224,42 64,122"/>`,
+motor:`<rect class="p" x="52" y="48" width="118" height="70" rx="8"/><path class="t" d="M66 52v62M80 52v62M94 52v62M108 52v62M122 52v62M136 52v62M150 52v62"/><path d="M52 58H38v50h14"/><rect class="a" x="16" y="78" width="22" height="10" rx="2"/><path d="M170 56h18a6 6 0 0 1 6 6v42a6 6 0 0 1 -6 6h-18"/><rect class="p" x="92" y="32" width="38" height="16" rx="2"/><path d="M66 118v12M156 118v12M48 130h126"/>`,
+lug:`<path class="w" d="M0 58h20M70 120h26"/><rect class="a" x="20" y="44" width="64" height="28" rx="6"/><path class="p" d="M84 52h26v12H84z"/><circle class="p" cx="130" cy="58" r="22"/><circle cx="130" cy="58" r="8"/><rect class="p" x="96" y="110" width="50" height="20" rx="3"/><path class="p" d="M146 112h28l10-8h22v10h-14a6 6 0 0 0 0 12h14v10h-22l-10-8h-28z"/>`,
+cable:`<circle class="p" cx="88" cy="80" r="62"/><circle class="t" cx="88" cy="80" r="48"/><circle class="t" cx="88" cy="80" r="40"/><circle class="t" cx="88" cy="80" r="32"/><circle class="s" cx="88" cy="80" r="16"/><circle cx="88" cy="80" r="4"/><path class="w" d="M136 42c40 10 50 40 70 70"/><circle class="a" cx="206" cy="112" r="6"/>`
+};
 const WM = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 const PH = {
  hero:{src:"assets/img/hero.jpg",sm:"assets/img/hero-640.jpg",alt:"อุปกรณ์ไฟฟ้า เบรกเกอร์ ตู้คอนโทรล สายไฟ และหางปลา"},
@@ -51,8 +60,10 @@ const PH = {
 };
 const phUrl = (id,w=500) => { const p=PH[id].p; return `${WM}${p}/${w}px-${p.split('/').pop()}`; };
 const phPage = id => "https://commons.wikimedia.org/wiki/File:" + PH[id].p.split('/').pop();
-const photo = (id,cls="",eager=false) => `<img class="ph ${cls}${PH[id].fit?' ph-fit':''}" src="${PH[id].src||phUrl(id)}" srcset="${PH[id].src?`${PH[id].sm} 640w, ${PH[id].src} 1024w`:`${phUrl(id)} 500w, ${phUrl(id,960)} 960w`}" sizes="(min-width:960px) 480px, 100vw" alt="${PH[id].alt}" width="500" height="375" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+const photo = (id,cls="",eager=false) => `<img class="ph ${cls}${PH[id].fit?' ph-fit':''}" src="${PH[id].src||phUrl(id)}" srcset="${PH[id].src?`${PH[id].sm} 640w, ${PH[id].src} 1024w`:`${phUrl(id)} 500w, ${phUrl(id,960)} 960w`}" sizes="(min-width:960px) 480px, 100vw" alt="${PH[id].alt}" width="500" height="375" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"${PH[id].src?'':` onerror="phFail(this,'${id}')"`}>`;
 const svg = (id) => photo(id);
+// ถ้าโหลดรูปจากภายนอกไม่ได้ (เช่นในพรีวิว claude.ai) ใช้ภาพลายเส้นแทน
+function phFail(img,id){const s=document.createElement('div');s.className='ph-fb';s.innerHTML=`<svg class="drw" viewBox="0 0 240 160" aria-label="${PH[id].alt}">${D[id]||''}</svg>`;img.replaceWith(s)}
 document.addEventListener('DOMContentLoaded',()=>{
  const wg=document.getElementById('why-g'); if(wg) wg.innerHTML=WHY.map(([i,t,x])=>`<div class="why-i"><i class="ph ${i}"></i><h3>${t}</h3><p>${x}</p></div>`).join('');
  const ha=document.getElementById('hero-art'); if(ha) ha.innerHTML=photo('hero','ph-hero',true);
