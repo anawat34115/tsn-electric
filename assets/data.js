@@ -14,7 +14,7 @@ const CATS = [
   spec:[["ชนิด","มอเตอร์ 3 เฟส"],["ประสิทธิภาพ","IE2 / IE3 / IE4"],["บริการ","เทียบสเปกรุ่นเดิม"]]},
  {id:"ctrl",name:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์",en:"Breakers & Control Gear",brand:"Schneider",
   spec:[["อุปกรณ์ป้องกัน","เบรกเกอร์"],["ตู้ไฟฟ้า","ตู้โหลดเซ็นเตอร์ / ตู้คอนโทรล"],["สวิตช์ / ปลั๊ก","สวิตช์ ปลั๊ก เต้ารับ"],["อุปกรณ์ควบคุม","ปุ่มกด และอุปกรณ์ควบคุมไฟฟ้า"]]},
- {id:"lug",name:"หางปลาและเทอร์มินอลบล็อก",en:"Terminal Lugs & Blocks",brand:"SC",
+ {id:"lug",name:"หางปลาและเทอร์มินอลบล็อก",en:"Terminal Lugs & Blocks",brand:"T-Lug",
   spec:[["หางปลา","CL, R, RF, Y, YF"],["หัวเสียบ","ตัวผู้ / ตัวเมีย / PIN"],["ข้อต่อสาย","CS, BF, หัวหมวก N"],["เทอร์มินอลบล็อก","ราง DIN / ยึดสกรู"]]},
  {id:"cable",name:"สายไฟ สาย LAN",en:"Power & LAN Cables",brand:null,
   spec:[["สายไฟ","THW, VAF, NYY, VCT"],["สาย LAN","CAT5e / CAT6"],["อุปกรณ์","หัว RJ45"]]}
@@ -55,7 +55,7 @@ const PH = {
  hdpe:{src:"assets/img/cat-hdpe.jpg",sm:"assets/img/cat-hdpe-640.jpg",alt:"ท่อ HDPE แบบม้วนและแบบท่อนที่หน้างาน"},
  motor:{p:"c/c7/VEM_motor_Zwickau.png",by:"VEM motors GmbH",lic:"CC BY-SA 4.0",alt:"มอเตอร์ไฟฟ้า 3 เฟส",fit:"contain"},
  ctrl:{src:"assets/img/cat-ctrl.jpg",sm:"assets/img/cat-ctrl-640.jpg",alt:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์ สวิตช์ ปลั๊ก และปุ่มกด Schneider Electric"},
- lug:{p:"0/0d/%D0%9D%D0%B0%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%B8_%D0%BD%D0%B0_%D1%80%D0%B0%D0%B7%D0%B4%D0%B5%D0%BB%D1%8B%D0%B2%D0%B0%D0%B5%D0%BC%D1%83%D1%8E_%D0%B6%D0%B8%D0%BB%D1%83_112113.jpg",by:"Mixabest",lic:"CC BY-SA 3.0",alt:"หางปลาและข้อต่อสายไฟหลายแบบ"},
+ lug:{src:"assets/img/cat-lug.jpg",sm:"assets/img/cat-lug-640.jpg",alt:"หางปลาและสลิปต่อสายไฟ T-Lug"},
  cable:{p:"c/c0/Green_electric_cable.jpg",by:"Gausanchennai",lic:"CC BY-SA 4.0",alt:"ม้วนสายไฟ"}
 };
 const phUrl = (id,w=500) => { const p=PH[id].p; return `${WM}${p}/${w}px-${p.split('/').pop()}`; };
