@@ -93,16 +93,18 @@ body{background:var(--ink);color:#E9E9EC}
 .ft a:hover{color:var(--or)}
 .copy{border-top:1px solid var(--ink-line);margin-top:40px;padding-top:24px;font-size:13px;color:#80838C}
 .note{color:var(--mut-d)}
+.ab2{display:grid;gap:16px;color:#D6D7DC;font-size:17px;max-width:880px}
+@media(min-width:960px){.ab2{grid-template-columns:1fr 1fr;gap:40px;max-width:none}}
+.why-t{font-size:22px;color:#fff;margin:48px 0 24px}
 </style>
-
 <header class="top">
   <div class="wrap">
     <a href="#" class="lg" aria-label="หน้าแรก"><img class="logo" src="assets/img/logo-mark.png" alt="" width="48" height="48"><b>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด<small>THREE.S.N. ELECTRIC CO., LTD.</small></b></a>
-    <nav class="nav" aria-label="เมนูหลัก"><a href="#" aria-current="page">หน้าแรก</a><a href="#products">สินค้า</a><a href="#brands">แบรนด์</a><a href="#contact">ติดต่อเรา</a></nav>
+    <nav class="nav" aria-label="เมนูหลัก"><a href="#" aria-current="page">หน้าแรก</a><a href="#products">สินค้า</a><a href="#about">เกี่ยวกับเรา</a><a href="#brands">แบรนด์</a><a href="#contact">ติดต่อเรา</a></nav>
     <a class="btn b-or hcta" href="tel:0818179489"><i class="ph-fill ph-phone"></i>081-817-9489</a>
     <button class="mb" data-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mn"><i class="ph ph-list"></i></button>
   </div>
-  <div class="mn" id="mn"><a href="#">หน้าแรก</a><a href="#products">สินค้า</a><a href="#brands">แบรนด์</a><a href="#contact">ติดต่อเรา</a></div>
+  <div class="mn" id="mn"><a href="#">หน้าแรก</a><a href="#products">สินค้า</a><a href="#about">เกี่ยวกับเรา</a><a href="#brands">แบรนด์</a><a href="#contact">ติดต่อเรา</a></div>
 </header>
 
 <main id="main">
@@ -116,8 +118,8 @@ body{background:var(--ink);color:#E9E9EC}
 </section>
 
 <section class="stats" aria-label="ภาพรวมสินค้า"><div class="wrap">
-  <div><div class="bc">7</div><p>กลุ่มสินค้างานระบบไฟฟ้า</p></div>
-  <div><div class="bc">4</div><p>แบรนด์ที่จำหน่าย</p></div>
+  <div><div class="bc">8</div><p>กลุ่มสินค้างานระบบไฟฟ้า</p></div>
+  <div><div class="bc">17</div><p>แบรนด์ที่จำหน่าย</p></div>
   <div><div class="bc">EMT–IMC</div><p>ท่อเหล็กพร้อมอุปกรณ์ครบชุด</p></div>
   <div><div class="bc">IE2–IE4</div><p>มอเตอร์ไฟฟ้า 3 เฟส</p></div>
 </div></section>
@@ -128,21 +130,27 @@ body{background:var(--ink);color:#E9E9EC}
   <p class="note" style="margin-top:24px">กลุ่มที่แบรนด์ขึ้นว่า "รอยืนยัน" คือรายการตั้งต้น รอร้านยืนยันรุ่นที่มีจำหน่ายจริง</p>
 </div></section>
 
+<section class="sec" id="about" style="border-top:1px solid var(--ink-line)"><div class="wrap">
+  <div class="sh"><h2>เกี่ยวกับเรา</h2><p>TSN ELECTRIC – ศูนย์จำหน่ายอุปกรณ์ไฟฟ้า ครบวงจร</p></div>
+  <div class="ab2"><p>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด (TSN ELECTRIC) จำหน่ายอุปกรณ์ไฟฟ้าที่คัดสรรคุณภาพ สำหรับงานติดตั้งระบบไฟฟ้า งานก่อสร้าง งานโรงงานอุตสาหกรรม และงานโครงการ</p>
+  <p>เราให้บริการด้วยความจริงใจ ใส่ใจรายละเอียดของสินค้า และช่วยแนะนำอุปกรณ์ให้เหมาะกับลักษณะงาน เพื่อให้คุณได้สินค้าที่ตรงความต้องการ</p></div>
+  <h3 class="why-t">ทำไมลูกค้าเลือก TSN ELECTRIC</h3>
+  <div class="why-g" id="why-g" style="--why-bg:var(--ink-2)"></div>
+</div></section>
 <section class="cta"><div class="wrap">
-  <div><h2>ส่งรายการวัสดุ ให้เราจัดราคา</h2><p>ชื่อสินค้า ขนาด จำนวน ส่งมาทาง LINE ทีมงานส่งใบเสนอราคากลับให้</p></div>
+  <div><h2>เรื่องอุปกรณ์ไฟฟ้า ให้เราดูแล</h2><p>ชื่อสินค้า ขนาด จำนวน ส่งมาทาง LINE ทีมงานส่งใบเสนอราคากลับให้</p></div>
   <a class="btn b-ink" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots" style="color:var(--lg)"></i>LINE @379wstnz</a>
 </div></section>
 
 <section class="sec" id="brands"><div class="wrap">
   <div class="sh"><h2>แบรนด์ที่เราจำหน่าย</h2></div>
-  <div class="brands" id="brands-g"></div>
-  <p class="note" style="margin-top:16px">เปลี่ยนเป็นโลโก้จริงเมื่อได้ไฟล์จากร้าน</p>
-</div></section>
+  <div class="blg" id="brands-g"></div>
+  </div></section>
 </main>
 
 <footer class="ft" id="contact"><div class="wrap">
   <div class="fg">
-    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600;color:#fff">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p class="note">คุณภาพดี บริการเยี่ยม พร้อมดูแลทุกงานไฟฟ้า</p></div>
+    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600;color:#fff">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p class="note">TSN ELECTRIC – เรื่องอุปกรณ์ไฟฟ้า ให้เราดูแล</p></div>
     <div><h4>ติดต่อเรา</h4><ul><li><i class="ph ph-phone"></i><a href="tel:0818179489">081-817-9489</a></li><li><i class="ph ph-envelope-simple"></i><a href="mailto:three.s.n.electric@gmail.com">three.s.n.electric@gmail.com</a></li><li><i class="ph ph-map-pin"></i>ที่อยู่ (รอข้อมูลจากร้าน)</li></ul></div>
     <div><h4>ติดตามเรา</h4><ul><li><i class="ph-fill ph-facebook-logo"></i><a href="#" data-todo="facebook-url">ธรี.เอส.เอ็น.อิเล็คทริค</a></li><li><i class="ph-fill ph-chat-circle-dots"></i><a href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener">@379wstnz</a></li></ul></div>
   </div>
@@ -175,7 +183,7 @@ document.getElementById('rows').innerHTML = CATS.map(c=>`<article class="row">${
   <dl>${c.spec.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
   <span class="brand">แบรนด์ <b>${brandOf(c)}</b></span></div>
   <a class="btn b-or" href="${LINE}" target="_blank" rel="noopener">สอบถามราคา</a></article>`).join('');
-document.getElementById('brands-g').innerHTML = BRANDS.map(b=>`<span>${b}</span>`).join('');
+document.getElementById('brands-g').innerHTML = BRANDS.map(brandTile).join('');
 }</script>
 </body>
 </html>

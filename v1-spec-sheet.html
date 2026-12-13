@@ -90,8 +90,16 @@
 .ft li{display:flex;gap:12px;align-items:center;padding:4px 0}.ft li i{color:var(--or);font-size:20px}
 .ft a:hover{color:var(--or-d)}
 .copy{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:var(--mut)}
+.about-sub{font-family:Kanit;font-weight:600;color:var(--text);margin-top:8px}
+.vm{display:grid;gap:24px;text-align:left;max-width:960px;margin:40px auto 0;padding-top:32px;border-top:1px solid var(--line)}
+@media(min-width:768px){.vm{grid-template-columns:1fr 1fr;gap:48px}}
+.vm h3{font-size:18px;color:var(--or-d);margin-bottom:8px}
+.about .vm p,.about .vm li{color:#3C3E45;max-width:none;margin:0}
+.vm li{padding-left:20px;position:relative;margin-top:4px}.vm li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:2px;background:var(--or)}
+.brandsec{padding:48px 0 8px}.br-t{text-align:center;font-size:clamp(22px,3vw,28px);margin-bottom:24px}
+html[data-bg] .br-t{color:#fff}
+.brandsec .brands{padding:0;display:grid}
 </style>
-
 <header class="top">
   <div class="wrap">
     <a href="#" class="lg" aria-label="หน้าแรก"><img class="logo" src="assets/img/logo-mark.png" alt="" width="48" height="48"><b>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด<small>THREE.S.N. ELECTRIC CO., LTD.</small></b></a>
@@ -106,33 +114,42 @@
 <section class="hero"><div class="wrap"><div class="panel">
   <div>
     <h1>อุปกรณ์ไฟฟ้าครบ <span>จบในที่เดียว</span></h1>
-    <p class="lead">พร้อมจัดหาอุปกรณ์ไฟฟ้าสำหรับช่าง ผู้รับเหมา และงานโครงการ ตั้งแต่ท่อร้อยสาย รางเดินสายไฟ จนถึงมอเตอร์</p>
+    <p class="lead">ศูนย์จำหน่ายอุปกรณ์ไฟฟ้าครบวงจร สำหรับช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และงานโครงการ</p>
     <div class="acts"><a class="btn b-ln" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>สอบถาม / สั่งซื้อทาง LINE</a><a class="btn b-gh" href="#products">ดูสินค้า</a></div>
     <div class="trust">
-      <div><i class="ph ph-seal-check"></i>แบรนด์ Schneider, KJL, SC</div>
-      <div><i class="ph ph-stack"></i>7 กลุ่มสินค้างานระบบไฟฟ้า</div>
+      <div><i class="ph ph-seal-check"></i>สินค้า 17 แบรนด์ชั้นนำ</div>
+      <div><i class="ph ph-stack"></i>8 กลุ่มสินค้างานระบบไฟฟ้า</div>
       <div><i class="ph ph-file-text"></i>ขอใบเสนอราคาทาง LINE</div>
     </div>
   </div>
   <div id="hero-art"></div>
 </div></div></section>
 
-<div class="wrap brands" aria-label="แบรนด์ที่จำหน่าย"></div>
+<section class="brandsec" aria-labelledby="br-t"><div class="wrap"><h2 id="br-t" class="br-t">แบรนด์ชั้นนำที่เราจัดจำหน่าย</h2><div class="blg brands"></div></div></section>
 
 <section class="about" id="about"><div class="wrap"><div class="panel">
-  <h2>เกี่ยวกับ บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</h2>
-  <p>เราจัดหาอุปกรณ์ไฟฟ้าให้ <b>ช่าง ผู้รับเหมา และงานโครงการ</b> ครอบคลุมท่อเหล็ก ท่อ PVC ท่อ HDPE รางเดินสายไฟ มอเตอร์ หางปลา สายไฟ และสาย LAN จากแบรนด์ที่ช่างไว้ใจ ส่งรายการมาให้ทีมงานจัดราคาได้ทาง LINE</p>
-  <p class="note" style="margin-top:16px">ประวัติบริษัท ปีที่ก่อตั้ง และที่อยู่ รอข้อมูลจากร้าน</p>
+  <h2>เกี่ยวกับเรา</h2>
+  <p class="about-sub">TSN ELECTRIC – ศูนย์จำหน่ายอุปกรณ์ไฟฟ้า ครบวงจร</p>
+  <p>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด (TSN ELECTRIC) จำหน่ายอุปกรณ์ไฟฟ้าที่คัดสรรคุณภาพ สำหรับงานติดตั้งระบบไฟฟ้า งานก่อสร้าง งานโรงงานอุตสาหกรรม และงานโครงการ</p>
+  <p>เราให้บริการด้วยความจริงใจ ใส่ใจรายละเอียดของสินค้า และช่วยแนะนำอุปกรณ์ให้เหมาะกับลักษณะงาน เพื่อให้คุณได้สินค้าที่ตรงความต้องการ</p>
+  <div class="vm">
+    <div><h3>วิสัยทัศน์</h3><p>เป็นผู้จัดจำหน่ายอุปกรณ์ไฟฟ้าที่ลูกค้าไว้วางใจ ด้วยสินค้าและบริการที่มีคุณภาพ และเติบโตไปพร้อมกับลูกค้าและพันธมิตรทางธุรกิจ</p></div>
+    <div><h3>พันธกิจ</h3><ul><li>คัดสรรสินค้าไฟฟ้าที่มีคุณภาพและตอบโจทย์การใช้งาน</li><li>บริการด้วยความซื่อสัตย์ จริงใจ และเป็นมืออาชีพ</li><li>พัฒนาความรู้ด้านสินค้าและเทคโนโลยีระบบไฟฟ้าอย่างต่อเนื่อง</li><li>สร้างความพึงพอใจและความไว้วางใจในระยะยาว</li></ul></div>
+  </div>
 </div></div></section>
 
 <section class="sec" id="products"><div class="wrap">
-  <div class="sec-t"><h2>สินค้าของเรา</h2><p>7 กลุ่มสินค้าสำหรับงานติดตั้งระบบไฟฟ้า</p></div>
+  <div class="sec-t"><h2>สินค้าของเรา</h2><p>8 กลุ่มสินค้าสำหรับงานติดตั้งระบบไฟฟ้า</p></div>
   <div class="cards" id="cards"></div>
   <p class="note" style="margin-top:24px;text-align:center">กลุ่มที่แบรนด์ขึ้นว่า "รอยืนยัน" คือรายการตั้งต้น รอร้านยืนยันรุ่นที่มีจำหน่ายจริง</p>
 </div></section>
 
+<section class="sec why" id="why" style="--why-bg:#fff"><div class="wrap">
+  <div class="sec-t"><h2>ทำไมลูกค้าเลือก TSN ELECTRIC</h2></div>
+  <div class="why-g" id="why-g"></div>
+</div></section>
 <section><div class="wrap"><div class="consult">
-  <div><h2>ส่งรายการวัสดุ <span>ให้เราจัดราคา</span></h2><p>ถ่ายรูปใบรายการ หรือพิมพ์ชื่อสินค้า ขนาด จำนวน ส่งมาทาง LINE ทีมงานจะเช็กของและส่งใบเสนอราคากลับให้</p></div>
+  <div><h2>เรื่องอุปกรณ์ไฟฟ้า <span>ให้เราดูแล</span></h2><p>งานติดตั้งเล็ก งานผู้รับเหมา งานโรงงาน หรือโครงการใหญ่ ส่งรายการสินค้ามาทาง LINE เราพร้อมแนะนำและเสนอราคาให้</p></div>
   <a class="btn b-ln" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>LINE @379wstnz</a>
 </div></div></section>
 
@@ -144,7 +161,7 @@
 
 <footer class="ft" id="contact"><div class="wrap">
   <div class="fg">
-    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p class="note">คุณภาพดี บริการเยี่ยม พร้อมดูแลทุกงานไฟฟ้า</p></div>
+    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p class="note">TSN ELECTRIC – เรื่องอุปกรณ์ไฟฟ้า ให้เราดูแล</p></div>
     <div><h4>ติดต่อเรา</h4><ul><li><i class="ph ph-phone"></i><a href="tel:0818179489">081-817-9489</a></li><li><i class="ph ph-envelope-simple"></i><a href="mailto:three.s.n.electric@gmail.com">three.s.n.electric@gmail.com</a></li><li><i class="ph ph-map-pin"></i>ที่อยู่ (รอข้อมูลจากร้าน)</li></ul></div>
     <div><h4>ติดตามเรา</h4><ul><li><i class="ph-fill ph-facebook-logo"></i><a href="#" data-todo="facebook-url">ธรี.เอส.เอ็น.อิเล็คทริค</a></li><li><i class="ph-fill ph-chat-circle-dots"></i><a href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener">@379wstnz</a></li></ul></div>
   </div>
@@ -153,7 +170,7 @@
 <script src="assets/data.js"></script>
 <script>{
 document.getElementById('hero-art').innerHTML = svg('tray');
-document.querySelector('.brands').innerHTML = BRANDS.map(b=>`<span>${b}</span>`).join('');
+document.querySelector('.brands').innerHTML = BRANDS.map(brandTile).join('');
 document.getElementById('cards').innerHTML = CATS.map(c=>`<article class="card">
   <div class="bt ${c.brand?'':'pend'}">${c.brand||'แบรนด์รอยืนยัน'}</div>${svg(c.id)}
   <h3>${c.name}</h3><div class="en">${c.en}</div>

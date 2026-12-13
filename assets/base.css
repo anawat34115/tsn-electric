@@ -29,6 +29,18 @@ details summary{cursor:pointer;list-style:none} details summary::-webkit-details
 .top .lg b{border-left-color:currentColor;border-left-color:color-mix(in srgb,currentColor 20%,transparent)}
 img.logo-ft{width:64px;height:auto;display:block}
 @media(max-width:400px){.lg b{font-size:12px}.lg b small{display:none}}
+.blg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bl{background:#fff;border:1px solid var(--line);border-radius:12px;height:88px;display:grid;place-items:center;padding:12px 16px}
+.bl img{max-width:100%;max-height:56px;width:auto;height:auto;object-fit:contain}
+.bl-d{background:#1C2B4A;border-color:#1C2B4A}
+.why-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.why-i{background:var(--why-bg,#fff);border-radius:16px;padding:24px}
+.why-i i{font-size:28px;color:var(--or);display:block;margin-bottom:12px}
+.why-i h3{font-size:17px;font-weight:600}
+.why-i p{font-size:14px;line-height:1.6;margin-top:4px;opacity:.75}
+html[data-bg=black] .why-i{background:#1B1D23;color:#E9E9EC}
+html[data-bg=black] .vm{border-color:#2C2F37} html[data-bg=black] .vm p,html[data-bg=black] .vm li,html[data-bg=black] .about-sub{color:#D6D7DC} html[data-bg=black] .vm h3{color:var(--or)}
+html[data-bg] .why .sec-t h2{color:var(--or)}
 .nav a,.lg b{white-space:nowrap}
 @media(min-width:1024px) and (max-width:1199px){body .top .cont{display:none}}
 img.ph{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#E9E9EC}
