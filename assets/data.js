@@ -2,8 +2,8 @@
 // กลุ่มสินค้า — แก้ที่นี่ที่เดียว (brand:null = รอร้านยืนยัน)
 const LINE = "https://line.me/R/ti/p/@379wstnz";
 const CATS = [
- {id:"steel",name:"ท่อเหล็กและอุปกรณ์ประกอบท่อ",en:"Steel Conduit & Fittings",brand:"SC",
-  spec:[["ชนิดท่อ","EMT / IMC / RSC / ท่ออ่อน"],["ข้อต่อ","คอนเน็คเตอร์ บุชชิ่ง ล็อคนัท"],["กล่องพักสาย","คอนดูทบอดี้ / บ็อกซ์"],["งานภายนอก","อุปกรณ์ชุบกัลวาไนซ์ (HDG)"]]},
+ {id:"steel",name:"ท่อเหล็กและอุปกรณ์ประกอบท่อ",en:"Steel Conduit & Fittings",brand:false,blist:"Panasonic, Arrow, Union",
+  spec:[["ยี่ห้อท่อ","Panasonic, Arrow, Union และอื่น ๆ"],["ชนิดท่อ","บาง (EMT), หนา (IMC), หนาพิเศษ (RSC), ท่ออ่อนเหล็ก, ท่ออ่อนกันน้ำ"],["ยี่ห้อฟิตติ้ง","SC, SEC และอื่น ๆ"],["อุปกรณ์ฟิตติ้ง","แคลมป์จับท่อ 2 ขา, บุชชิ่ง, ล็อคนัท, คอนดูทบอดี้ L.B., L.L และอื่น ๆ"],["งานภายนอก","อุปกรณ์ชุบกัลวาไนซ์ (HDG)"]]},
  {id:"pvc",name:"ท่อ PVC และอุปกรณ์ประกอบท่อ",en:"PVC Conduit & Fittings",brand:null,
   spec:[["ชนิด","ท่อร้อยสายไฟ PVC"],["สี","เหลือง / ขาว"],["อุปกรณ์","ข้อต่อ ข้องอ บ็อกซ์ แคลมป์"]]},
  {id:"hdpe",name:"ท่อ HDPE และอุปกรณ์ประกอบท่อ",en:"HDPE Pipe & Fittings",brand:"TGG",
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const cp=document.querySelector('.copy');
  if(cp) cp.insertAdjacentHTML('afterend',`<details class="credits"><summary>เครดิตภาพประกอบ (Wikimedia Commons)</summary><ul>${Object.keys(PH).filter(k=>!PH[k].src).map(k=>`<li><a href="${phPage(k)}" target="_blank" rel="noopener">${PH[k].alt}</a> — ${PH[k].by}, ${PH[k].lic}</li>`).join('')}</ul></details>`);
 });
-const brandOf = c => c.brand || "รอยืนยัน";
+const brandOf = c => c.blist || c.brand || "รอยืนยัน";
 
 document.querySelectorAll('[data-menu]').forEach(b=>{const m=document.getElementById(b.getAttribute('aria-controls'));
  b.addEventListener('click',()=>{const o=!m.classList.contains('open');m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.innerHTML=`<i class="ph ${o?'ph-x':'ph-list'}"></i>`});

@@ -172,7 +172,7 @@ html[data-bg] .br-t{color:#fff}
 document.getElementById('hero-art').innerHTML = svg('tray');
 document.querySelector('.brands').innerHTML = BRANDS.map(brandTile).join('');
 document.getElementById('cards').innerHTML = CATS.map(c=>`<article class="card">
-  <div class="bt ${c.brand?'':'pend'}">${c.brand||'แบรนด์รอยืนยัน'}</div>${svg(c.id)}
+  ${c.brand===false?'':`<div class="bt ${c.brand?'':'pend'}">${c.brand||'แบรนด์รอยืนยัน'}</div>`}${svg(c.id)}
   <h3>${c.name}</h3><div class="en">${c.en}</div>
   <table>${c.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
   <a class="btn b-or" href="${LINE}" target="_blank" rel="noopener">สอบถามราคา</a></article>`).join('');
