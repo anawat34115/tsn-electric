@@ -1,24 +1,184 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="th" data-bg="gray">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ธรี.เอส.เอ็น. อิเล็คทริค | เทียบแบบ</title>
-<meta name="claude:search" content="Three homepage design options for an electrical supply shop, in Thai, shown one at a time with a switcher bar. Version one is light grey with spec cards, version two is dark with a banner slider and product rows, version three is white with bold condensed headings and an expanding category gallery.">
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>ธรี.เอส.เอ็น. อิเล็คทริค | อุปกรณ์ไฟฟ้าครบ จบในที่เดียว</title>
+<meta name="claude:search" content="Homepage of an electrical supply company website in Thai, dark grey background with white cards. Shows the company logo, hero product photo, brand logos, about us with vision and mission, eight product groups with spec tables, why-choose-us cards, a LINE quote banner and FAQ.">
+<meta name="description" content="บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด ศูนย์จำหน่ายอุปกรณ์ไฟฟ้าครบวงจร ท่อร้อยสายไฟ รางเดินสายไฟ เบรกเกอร์ ตู้โหลดเซ็นเตอร์ มอเตอร์ หางปลา สายไฟ สาย LAN">
+<meta name="description" content="บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด จัดหาอุปกรณ์ไฟฟ้าสำหรับช่าง ผู้รับเหมา และงานโครงการ ท่อเหล็ก ท่อ PVC ท่อ HDPE รางเดินสายไฟ มอเตอร์ หางปลา สายไฟ สาย LAN">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<a href="#main" class="skip">ข้ามไปเนื้อหา</a>
 <style>
-*{box-sizing:border-box;margin:0}html,body{height:100%}
-body{display:flex;flex-direction:column;font-family:Kanit,sans-serif;background:#121317}
-.bar{display:flex;gap:8px;align-items:center;padding:8px 16px;overflow-x:auto;color:#fff}
-.bar b{margin-right:8px;white-space:nowrap;font-weight:500;color:#A9ABB3;font-size:14px}
-.bar a{flex:none;color:#fff;text-decoration:none;padding:8px 16px;border-radius:8px;border:1px solid #2C2F37;font-size:15px}
-.bar a[aria-current]{background:#F26A1B;border-color:#F26A1B}
-iframe{flex:1;border:0;width:100%;background:#fff}
-</style></head><body>
-<nav class="bar" aria-label="เลือกแบบ"><b>ธรี.เอส.เอ็น. อิเล็คทริค</b>
-<a href="#v1">1 · Spec Sheet</a><a href="#v1g">1 · พื้นเทา</a><a href="#v1b">1 · พื้นดำ</a><a href="#v2">2 · Dark Banner</a><a href="#v3">3 · Gallery</a></nav>
-<iframe id="f" title="ตัวอย่างหน้าเว็บ"></iframe>
+/* ===== A: Spec Sheet — ใกล้ 99power ที่สุด: พื้นเทา แผงขาวโค้ง การ์ดสเปก ===== */
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.lg{display:flex;align-items:center;gap:16px}
+.lg b{font-family:Kanit;font-weight:600;font-size:14px;line-height:1.4;border-left:1px solid var(--line);padding-left:16px}
+.lg b small{display:block;font:500 12px "IBM Plex Sans Thai";color:var(--mut)}
+.nav{display:none;gap:32px;font-family:Kanit;font-weight:500}
+.nav a:hover,.nav a[aria-current]{color:var(--or-d)}
+.cont{display:none;align-items:center;gap:24px;font-size:14px}
+.cont a{display:flex;gap:8px;align-items:center;font-weight:600}.cont i{color:var(--or);font-size:20px}
+.mb{background:none;border:0;font-size:28px;width:48px;height:48px;cursor:pointer}
+.mn{display:none;padding:0 24px 24px;border-top:1px solid var(--line)}.mn.open{display:block}
+.mn a{display:block;padding:12px 0;font-family:Kanit;border-bottom:1px solid var(--line)}
+@media(min-width:1024px){.nav,.cont{display:flex}.mb,.mn.open{display:none}}
+@media(max-width:480px){.lg b{display:none}}
+.panel{background:#fff;border-radius:24px}
+.sec{padding:56px 0}@media(min-width:960px){.sec{padding:80px 0}}
+.sec-t{text-align:center;margin-bottom:40px}
+.sec-t h2{font-size:clamp(26px,3.4vw,36px);color:var(--or-d)}
+.sec-t p{color:var(--mut);margin-top:8px}
+
+.hero{padding:24px 0 0}
+.hero .panel{display:grid;gap:24px;padding:32px 24px;overflow:hidden}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700}
+.hero h1 span{color:var(--or)}
+.hero p.lead{font-size:18px;color:var(--mut);margin-top:16px;max-width:460px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.trust div{display:flex;gap:8px;align-items:center;font-size:14px;line-height:1.4;font-weight:500}
+.trust i{flex:none;width:40px;height:40px;border-radius:8px;background:var(--or-s);color:var(--or-d);display:grid;place-items:center;font-size:22px}
+.hero svg{width:100%;height:auto;background:var(--bg);border-radius:16px;padding:16px}
+@media(min-width:960px){.hero .panel{grid-template-columns:1fr 1fr;align-items:center;padding:56px}}
+@media(max-width:600px){.trust{grid-template-columns:1fr}}
+
+.brands{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 0;padding:40px 0}
+.brands span{font-family:"Barlow Condensed";font-weight:700;font-size:clamp(22px,3vw,32px);padding:0 32px;border-right:2px solid var(--line);color:#2B2D33}
+.brands span:last-child{border:0}
+
+.about .panel{padding:48px 24px;text-align:center}
+.about h2{font-size:clamp(24px,3vw,32px);color:var(--or-d)}
+.about p{max-width:760px;margin:16px auto 0;color:#3C3E45}
+.about b{color:var(--or-d)}
+
+.cards{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:#fff;border-radius:16px;border-left:4px solid var(--or);padding:24px;display:flex;flex-direction:column}
+.card .bt{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:#2B2D33}
+.card .bt.pend{color:var(--mut);font:500 13px "IBM Plex Sans Thai"}
+.card svg{width:100%;height:auto;background:var(--bg);border-radius:8px;margin:16px 0}
+.card h3{font-size:19px;color:var(--or-d);text-align:center}
+.card .en{text-align:center;font-family:"Barlow Condensed";font-weight:600;color:var(--mut);font-size:16px;margin-bottom:16px}
+.card table{width:100%;border-collapse:collapse;font-size:14px;flex:1}
+.card td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.5}
+.card td:first-child{color:var(--mut);width:40%;padding-right:8px}
+.card td:last-child{font-weight:500}
+.card .btn{margin-top:24px;width:100%}
+
+.consult{background:var(--ink);color:#fff;border-radius:24px;padding:48px 24px;display:grid;gap:24px;align-items:center}
+.consult h2{font-size:clamp(24px,3.2vw,34px)}
+.consult h2 span{color:var(--or)}
+.consult p{color:var(--mut-d);margin-top:8px;max-width:560px}
+@media(min-width:960px){.consult{grid-template-columns:1fr auto;padding:56px}}
+
+.faq{max-width:840px;margin:0 auto}
+.faq details{background:#fff;border-radius:16px;margin-bottom:16px}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:24px;font-family:Kanit;font-weight:600;font-size:17px}
+.faq summary i{color:var(--or);font-size:22px;transition:transform .3s var(--ease)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{padding:0 24px 24px;color:var(--mut)}
+
+.ft{background:#fff;border-top:1px solid var(--line);padding:56px 0 24px;margin-top:56px}
+.fg{display:grid;gap:32px}@media(min-width:768px){.fg{grid-template-columns:1.5fr 1fr 1fr}}
+.ft h4{font-family:Kanit;font-weight:600;margin-bottom:16px}
+.ft li{display:flex;gap:12px;align-items:center;padding:4px 0}.ft li i{color:var(--or);font-size:20px}
+.ft a:hover{color:var(--or-d)}
+.copy{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;font-size:13px;color:var(--mut)}
+.about-sub{font-family:Kanit;font-weight:600;color:var(--text);margin-top:8px}
+.vm{display:grid;gap:24px;text-align:left;max-width:960px;margin:40px auto 0;padding-top:32px;border-top:1px solid var(--line)}
+@media(min-width:768px){.vm{grid-template-columns:1fr 1fr;gap:48px}}
+.vm h3{font-size:18px;color:var(--or-d);margin-bottom:8px}
+.about .vm p,.about .vm li{color:#3C3E45;max-width:none;margin:0}
+.vm li{padding-left:20px;position:relative;margin-top:4px}.vm li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:2px;background:var(--or)}
+.brandsec{padding:48px 0 8px}.br-t{text-align:center;font-size:clamp(22px,3vw,28px);margin-bottom:24px}
+html[data-bg] .br-t{color:#fff}
+.brandsec .brands{padding:0;display:grid}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="lg" aria-label="หน้าแรก"><img class="logo" src="assets/img/logo-mark.png" alt="" width="48" height="48"><b>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด<small>THREE.S.N. ELECTRIC CO., LTD.</small></b></a>
+    <nav class="nav" aria-label="เมนูหลัก"><a href="#" aria-current="page">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้า</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></nav>
+    <div class="cont"><a href="tel:0818179489"><i class="ph-fill ph-phone"></i>081-817-9489</a><a href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots" style="color:var(--lg)"></i>@379wstnz</a></div>
+    <button class="mb" data-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mn"><i class="ph ph-list"></i></button>
+  </div>
+  <div class="mn" id="mn"><a href="#">หน้าแรก</a><a href="#about">เกี่ยวกับเรา</a><a href="#products">สินค้า</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></div>
+</header>
+
+<main id="main">
+<section class="hero"><div class="wrap"><div class="panel">
+  <div>
+    <h1>อุปกรณ์ไฟฟ้าครบ <span>จบในที่เดียว</span></h1>
+    <p class="lead">ศูนย์จำหน่ายอุปกรณ์ไฟฟ้าครบวงจร สำหรับช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และงานโครงการ</p>
+    <div class="acts"><a class="btn b-ln" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>สอบถาม / สั่งซื้อทาง LINE</a><a class="btn b-gh" href="#products">ดูสินค้า</a></div>
+    <div class="trust">
+      <div><i class="ph ph-seal-check"></i>สินค้า 17 แบรนด์ชั้นนำ</div>
+      <div><i class="ph ph-stack"></i>8 กลุ่มสินค้างานระบบไฟฟ้า</div>
+      <div><i class="ph ph-file-text"></i>ขอใบเสนอราคาทาง LINE</div>
+    </div>
+  </div>
+  <div id="hero-art"></div>
+</div></div></section>
+
+<section class="brandsec" aria-labelledby="br-t"><div class="wrap"><h2 id="br-t" class="br-t">แบรนด์ชั้นนำที่เราจัดจำหน่าย</h2><div class="blg brands"></div></div></section>
+
+<section class="about" id="about"><div class="wrap"><div class="panel">
+  <h2>เกี่ยวกับเรา</h2>
+  <p class="about-sub">TSN ELECTRIC – ศูนย์จำหน่ายอุปกรณ์ไฟฟ้า ครบวงจร</p>
+  <p>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด (TSN ELECTRIC) จำหน่ายอุปกรณ์ไฟฟ้าที่คัดสรรคุณภาพ สำหรับงานติดตั้งระบบไฟฟ้า งานก่อสร้าง งานโรงงานอุตสาหกรรม และงานโครงการ</p>
+  <p>เราให้บริการด้วยความจริงใจ ใส่ใจรายละเอียดของสินค้า และช่วยแนะนำอุปกรณ์ให้เหมาะกับลักษณะงาน เพื่อให้คุณได้สินค้าที่ตรงความต้องการ</p>
+  <div class="vm">
+    <div><h3>วิสัยทัศน์</h3><p>เป็นผู้จัดจำหน่ายอุปกรณ์ไฟฟ้าที่ลูกค้าไว้วางใจ ด้วยสินค้าและบริการที่มีคุณภาพ และเติบโตไปพร้อมกับลูกค้าและพันธมิตรทางธุรกิจ</p></div>
+    <div><h3>พันธกิจ</h3><ul><li>คัดสรรสินค้าไฟฟ้าที่มีคุณภาพและตอบโจทย์การใช้งาน</li><li>บริการด้วยความซื่อสัตย์ จริงใจ และเป็นมืออาชีพ</li><li>พัฒนาความรู้ด้านสินค้าและเทคโนโลยีระบบไฟฟ้าอย่างต่อเนื่อง</li><li>สร้างความพึงพอใจและความไว้วางใจในระยะยาว</li></ul></div>
+  </div>
+</div></div></section>
+
+<section class="sec" id="products"><div class="wrap">
+  <div class="sec-t"><h2>สินค้าของเรา</h2><p>8 กลุ่มสินค้าสำหรับงานติดตั้งระบบไฟฟ้า</p></div>
+  <div class="cards" id="cards"></div>
+  <p class="note" style="margin-top:24px;text-align:center">กลุ่มที่แบรนด์ขึ้นว่า "รอยืนยัน" คือรายการตั้งต้น รอร้านยืนยันรุ่นที่มีจำหน่ายจริง</p>
+</div></section>
+
+<section class="sec why" id="why" style="--why-bg:#fff"><div class="wrap">
+  <div class="sec-t"><h2>ทำไมลูกค้าเลือก TSN ELECTRIC</h2></div>
+  <div class="why-g" id="why-g"></div>
+</div></section>
+<section><div class="wrap"><div class="consult">
+  <div><h2>เรื่องอุปกรณ์ไฟฟ้า <span>ให้เราดูแล</span></h2><p>งานติดตั้งเล็ก งานผู้รับเหมา งานโรงงาน หรือโครงการใหญ่ ส่งรายการสินค้ามาทาง LINE เราพร้อมแนะนำและเสนอราคาให้</p></div>
+  <a class="btn b-ln" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>LINE @379wstnz</a>
+</div></div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-t"><h2>คำถามที่พบบ่อย</h2></div>
+  <div class="faq" id="faqs"></div>
+</div></section>
+</main>
+
+<footer class="ft" id="contact"><div class="wrap">
+  <div class="fg">
+    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p class="note">TSN ELECTRIC – เรื่องอุปกรณ์ไฟฟ้า ให้เราดูแล</p></div>
+    <div><h4>ติดต่อเรา</h4><ul><li><i class="ph ph-phone"></i><a href="tel:0818179489">081-817-9489</a></li><li><i class="ph ph-envelope-simple"></i><a href="mailto:three.s.n.electric@gmail.com">three.s.n.electric@gmail.com</a></li><li><i class="ph ph-map-pin"></i>ที่อยู่ (รอข้อมูลจากร้าน)</li></ul></div>
+    <div><h4>ติดตามเรา</h4><ul><li><i class="ph-fill ph-facebook-logo"></i><a href="#" data-todo="facebook-url">ธรี.เอส.เอ็น.อิเล็คทริค</a></li><li><i class="ph-fill ph-chat-circle-dots"></i><a href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener">@379wstnz</a></li></ul></div>
+  </div>
+  <p class="copy">© บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p>
+</div></footer>
+<script src="assets/data.js"></script>
 <script>{
-const M={v1:'v1-spec-sheet.html',v1g:'v1-spec-sheet.html?bg=gray',v1b:'v1-spec-sheet.html?bg=black',v2:'v2-dark-banner.html',v3:'v3-gallery.html'};
-const f=document.getElementById('f');
-const show=()=>{const k=M[location.hash.slice(1)]?location.hash.slice(1):'v1';f.src=M[k];document.querySelectorAll('.bar a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+k))};
-addEventListener('hashchange',show);show();
-}</script></body></html>
+document.getElementById('hero-art').innerHTML = svg('tray');
+document.querySelector('.brands').innerHTML = BRANDS.map(brandTile).join('');
+document.getElementById('cards').innerHTML = CATS.map(c=>`<article class="card">
+  ${c.brand===false?'':`<div class="bt ${c.brand?'':'pend'}">${c.brand||'แบรนด์รอยืนยัน'}</div>`}${svg(c.id)}
+  <h3>${c.name}</h3><div class="en">${c.en}</div>
+  <table>${c.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</table>
+  <a class="btn b-or" href="${LINE}" target="_blank" rel="noopener">สอบถามราคา</a></article>`).join('');
+document.getElementById('faqs').innerHTML = FAQ.map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}<i class="ph ph-plus"></i></summary><p>${a}</p></details>`).join('');
+}</script>
+</body>
+</html>

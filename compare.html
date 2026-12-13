@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ธรี.เอส.เอ็น. อิเล็คทริค | เทียบแบบ</title>
+<meta name="claude:search" content="Three homepage design options for an electrical supply shop, in Thai, shown one at a time with a switcher bar. Version one is light grey with spec cards, version two is dark with a banner slider and product rows, version three is white with bold condensed headings and an expanding category gallery.">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{display:flex;flex-direction:column;font-family:Kanit,sans-serif;background:#121317}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 16px;overflow-x:auto;color:#fff}
+.bar b{margin-right:8px;white-space:nowrap;font-weight:500;color:#A9ABB3;font-size:14px}
+.bar a{flex:none;color:#fff;text-decoration:none;padding:8px 16px;border-radius:8px;border:1px solid #2C2F37;font-size:15px}
+.bar a[aria-current]{background:#F26A1B;border-color:#F26A1B}
+iframe{flex:1;border:0;width:100%;background:#fff}
+</style></head><body>
+<nav class="bar" aria-label="เลือกแบบ"><b>ธรี.เอส.เอ็น. อิเล็คทริค</b>
+<a href="#v1">1 · Spec Sheet</a><a href="#v1g">1 · พื้นเทา</a><a href="#v1b">1 · พื้นดำ</a><a href="#v2">2 · Dark Banner</a><a href="#v3">3 · Gallery</a></nav>
+<iframe id="f" title="ตัวอย่างหน้าเว็บ"></iframe>
+<script>{
+const M={v1:'v1-spec-sheet.html',v1g:'v1-spec-sheet.html?bg=gray',v1b:'v1-spec-sheet.html?bg=black',v2:'v2-dark-banner.html',v3:'v3-gallery.html'};
+const f=document.getElementById('f');
+const show=()=>{const k=M[location.hash.slice(1)]?location.hash.slice(1):'v1';f.src=M[k];document.querySelectorAll('.bar a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+k))};
+addEventListener('hashchange',show);show();
+}</script></body></html>
