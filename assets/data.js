@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  // แบรนด์: เลื่อนอัตโนมัติ 2 แถว สวนทางกัน (หยุดเมื่อชี้เมาส์)
  document.querySelectorAll('.blg').forEach(g=>{
   const half=Math.ceil(BRANDS.length/2), rows=[BRANDS.slice(0,half),BRANDS.slice(half)];
-  const row=(list,i)=>{const t=list.map(brandTile).join('');return `<div class="mq${i?' mq-r':''}"><div class="mq-t">${t}<div style="display:contents" aria-hidden="true">${t.replaceAll('alt="','alt="" data-a="')}</div></div></div>`};
+  const row=(list,i)=>{const one=list.map(brandTile).join(''),dup=one.replaceAll('alt="','alt="" data-a="');return `<div class="mq${i?' mq-r':''}"><div class="mq-t">${one}<div style="display:contents" aria-hidden="true">${dup+dup+dup}</div></div></div>`};
   g.outerHTML=`<div class="blg-mq">${rows.map(row).join('')}</div>`;
  });
  const wg=document.getElementById('why-g'); if(wg) wg.innerHTML=WHY.map(([i,t,x])=>`<div class="why-i"><i class="ph ${i}"></i><h3>${t}</h3><p>${x}</p></div>`).join('');

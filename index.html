@@ -101,6 +101,19 @@
 .brandsec{padding:48px 0 8px}.br-t{text-align:center;font-size:clamp(22px,3vw,28px);margin-bottom:24px}
 html[data-bg] .br-t{color:#fff}
 .brandsec .brands{padding:0;display:grid}
+/* full-width sections (client request: full container) */
+@media(min-width:1440px){.wrap{max-width:1368px}}
+.hero,.about{background:#fff}
+.hero{padding:0}
+.hero .panel,.about .panel{background:none;border-radius:0}
+.about{padding:0;margin-top:48px}
+.brandsec>.wrap{max-width:none;padding:0}
+.brandsec .br-t{padding:0 24px}
+section:has(>.wrap>.consult)>.wrap{max-width:none;padding:0}
+.consult{border-radius:0;padding:48px 24px}
+@media(min-width:960px){.consult{padding:56px max(24px,calc((100% - 1320px)/2))}}
+html[data-bg=black] .hero,html[data-bg=black] .about{background:#1B1D23}
+html[data-bg=black] .hero .panel,html[data-bg=black] .about .panel{background:none}
 </style>
 <header class="top">
   <div class="wrap">
