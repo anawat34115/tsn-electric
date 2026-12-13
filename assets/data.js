@@ -65,6 +65,12 @@ const svg = (id) => photo(id);
 // ถ้าโหลดรูปจากภายนอกไม่ได้ (เช่นในพรีวิว claude.ai) ใช้ภาพลายเส้นแทน
 function phFail(img,id){const s=document.createElement('div');s.className='ph-fb';s.innerHTML=`<svg class="drw" viewBox="0 0 240 160" aria-label="${PH[id].alt}">${D[id]||''}</svg>`;img.replaceWith(s)}
 document.addEventListener('DOMContentLoaded',()=>{
+ // แบรนด์: เลื่อนอัตโนมัติ 2 แถว สวนทางกัน (หยุดเมื่อชี้เมาส์)
+ document.querySelectorAll('.blg').forEach(g=>{
+  const half=Math.ceil(BRANDS.length/2), rows=[BRANDS.slice(0,half),BRANDS.slice(half)];
+  const row=(list,i)=>{const t=list.map(brandTile).join('');return `<div class="mq${i?' mq-r':''}"><div class="mq-t">${t}<div style="display:contents" aria-hidden="true">${t.replaceAll('alt="','alt="" data-a="')}</div></div></div>`};
+  g.outerHTML=`<div class="blg-mq">${rows.map(row).join('')}</div>`;
+ });
  const wg=document.getElementById('why-g'); if(wg) wg.innerHTML=WHY.map(([i,t,x])=>`<div class="why-i"><i class="ph ${i}"></i><h3>${t}</h3><p>${x}</p></div>`).join('');
  const ha=document.getElementById('hero-art'); if(ha) ha.innerHTML=photo('hero','ph-hero',true);
  const s0=document.querySelector('.slide img.ph'); if(s0) s0.outerHTML=photo('hero','',true);
