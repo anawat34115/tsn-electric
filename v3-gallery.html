@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<title>ธรี.เอส.เอ็น. อิเล็คทริค | แบบ 3 Gallery</title>
+<meta name="description" content="บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด จัดหาอุปกรณ์ไฟฟ้าสำหรับช่าง ผู้รับเหมา และงานโครงการ ท่อเหล็ก ท่อ PVC ท่อ HDPE รางเดินสายไฟ มอเตอร์ หางปลา สายไฟ สาย LAN">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Kanit:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1"></script>
+<link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<a href="#main" class="skip">ข้ามไปเนื้อหา</a>
+<style>
+/* ===== C: Gallery — หัวข้อตัวหนาแบบ 99power + แกลเลอรีแถบพับขยาย (จากส่วน Project Reference) ===== */
+body{background:#fff}
+.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:40}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
+.nav{display:none;gap:32px;font-family:Kanit;font-weight:500}
+.nav a:hover,.nav a[aria-current]{color:var(--or-d)}
+.hcta{display:none}
+.mb{background:none;border:0;font-size:28px;width:48px;height:48px;cursor:pointer}
+.mn{display:none;padding:0 24px 24px}.mn.open{display:block}
+.mn a{display:block;padding:12px 0;font-family:Kanit;border-bottom:1px solid var(--line)}
+@media(min-width:1024px){.nav,.hcta{display:flex}.mb,.mn.open{display:none}}
+
+.hero .wrap{display:grid;gap:40px;padding-top:56px;padding-bottom:56px}
+.big{font-size:clamp(64px,12vw,148px);text-transform:uppercase;line-height:.85}
+.big span{color:var(--or)}
+.hero h1{font-size:clamp(26px,3.6vw,40px);font-weight:700;margin-top:24px}
+.hero p{color:var(--mut);font-size:18px;margin-top:8px;max-width:520px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+.facts{display:grid;gap:0;border-top:2px solid var(--text);align-self:end}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.facts .bc{font-size:40px;color:var(--or-d)}
+.facts p{color:var(--mut);text-align:right}
+@media(min-width:960px){.hero .wrap{grid-template-columns:7fr 4fr;padding-top:80px;padding-bottom:80px}}
+
+.sec{padding:56px 0}@media(min-width:960px){.sec{padding:80px 0}}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:32px}
+.sh .bc{font-size:clamp(36px,5vw,56px);text-transform:uppercase}
+.sh .bc span{color:var(--or);display:block}
+.sh h2{font-size:22px;margin-top:8px}
+.sh p{color:var(--mut);max-width:380px}
+
+/* accordion gallery */
+.gal{display:flex;flex-direction:column;gap:8px}
+.it{background:var(--bg);border-radius:16px;overflow:hidden;position:relative;transition:flex .6s var(--ease),background .3s var(--ease)}
+.it>button{all:unset;cursor:pointer;display:flex;align-items:center;gap:16px;padding:16px 24px;width:100%;box-sizing:border-box}
+.it>button:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.it .num{font-family:"Barlow Condensed";font-weight:700;font-size:20px;color:var(--or-d)}
+.it .ttl{font-family:Kanit;font-weight:600;font-size:17px;flex:1}
+.it .body{display:none;padding:0 24px 24px}
+.it.on{background:var(--ink);color:#fff}
+.it.on .num{color:var(--or)}
+.it.on .body{display:grid;gap:24px}
+.body svg{width:100%;max-width:420px;height:auto}
+.body .en{font-family:"Barlow Condensed";font-weight:700;font-size:24px;color:var(--or)}
+.body dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:16px 0 24px;font-size:15px}
+.body dt{color:var(--mut-d)}
+.body .bd{font-size:13px;color:var(--mut-d);margin-bottom:16px}
+.body .bd b{color:#fff}
+@media(min-width:1024px){
+ .gal{flex-direction:row;height:540px}
+ .it{flex:0 0 72px}
+ .it.on{flex:1 1 auto}
+ .it>button{flex-direction:column;justify-content:space-between;height:100%;padding:24px 0;width:72px}
+ .it:not(.on) .ttl{writing-mode:vertical-rl;font-size:16px;flex:none}
+ .it.on>button{position:absolute;left:0;top:0;bottom:0;width:72px;padding:24px 0;align-items:center}
+ .it.on>button .ttl{display:none}
+ .it.on .body{position:absolute;inset:0;left:72px;padding:40px 40px 40px 8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
+
+.brands{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:center;justify-content:space-between;border-top:2px solid var(--text);border-bottom:1px solid var(--line);padding:32px 0}
+.brands .bc{font-size:clamp(24px,3vw,36px);color:#2B2D33}
+
+.faq{display:grid;gap:0 48px}
+@media(min-width:960px){.faq{grid-template-columns:1fr 1fr}}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;padding:24px 0;font-family:Kanit;font-weight:600;font-size:17px}
+.faq summary i{color:var(--or);font-size:22px;transition:transform .3s var(--ease)}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq p{color:var(--mut);padding-bottom:24px}
+
+.cta{background:var(--or);color:#fff;border-radius:24px;padding:48px 32px;display:grid;gap:24px;align-items:center}
+@media(min-width:960px){.cta{grid-template-columns:1fr auto;padding:56px}}
+.cta .bc{font-size:clamp(36px,5vw,56px);text-transform:uppercase}
+.cta p{color:#FFF1E8;margin-top:8px;font-size:17px}
+
+.ft{background:var(--ink);color:#D6D7DC;padding:56px 0 24px;margin-top:80px}
+.fg{display:grid;gap:32px}@media(min-width:768px){.fg{grid-template-columns:1.5fr 1fr 1fr}}
+.ft .mark{color:#fff}
+.ft h4{font-family:Kanit;font-weight:600;color:#fff;margin-bottom:16px}
+.ft li{display:flex;gap:12px;align-items:center;padding:4px 0}.ft li i{color:var(--or);font-size:20px}
+.ft a:hover{color:var(--or)}
+.copy{border-top:1px solid var(--ink-line);margin-top:40px;padding-top:24px;font-size:13px;color:#80838C}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="lg" aria-label="หน้าแรก"><img class="logo" src="assets/img/logo-mark.png" alt="" width="48" height="48"><b>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด<small>THREE.S.N. ELECTRIC CO., LTD.</small></b></a>
+    <nav class="nav" aria-label="เมนูหลัก"><a href="#" aria-current="page">หน้าแรก</a><a href="#products">สินค้า</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></nav>
+    <a class="btn b-ln hcta" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>@379wstnz</a>
+    <button class="mb" data-menu aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mn"><i class="ph ph-list"></i></button>
+  </div>
+  <div class="mn" id="mn"><a href="#">หน้าแรก</a><a href="#products">สินค้า</a><a href="#faq">คำถามที่พบบ่อย</a><a href="#contact">ติดต่อเรา</a></div>
+</header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="bc big" aria-hidden="true">Three S.N. <span>Electric</span></div>
+    <h1>อุปกรณ์ไฟฟ้าครบ จบในที่เดียว</h1>
+    <p>บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด พร้อมจัดหาอุปกรณ์ไฟฟ้าสำหรับช่าง ผู้รับเหมา และงานโครงการ</p>
+    <div class="acts"><a class="btn b-or" href="#products">เลือกชมสินค้า</a><a class="btn b-gh" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph ph-chat-circle-text"></i>สอบถามราคา</a></div>
+  </div>
+  <div class="facts">
+    <div><span class="bc">7</span><p>กลุ่มสินค้า</p></div>
+    <div><span class="bc">4</span><p>แบรนด์ที่จำหน่าย</p></div>
+    <div><span class="bc">IE2–IE4</span><p>มอเตอร์ 3 เฟส</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="products" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><div class="bc">Product <span>Range</span></div><h2>หมวดหมู่สินค้า</h2></div><p>กดแต่ละแถบเพื่อดูประเภทสินค้าและแบรนด์</p></div>
+  <div class="gal" id="gal"></div>
+  <p class="note" style="margin-top:16px">กลุ่มที่แบรนด์ขึ้นว่า "รอยืนยัน" คือรายการตั้งต้น รอร้านยืนยันรุ่นที่มีจำหน่ายจริง</p>
+</div></section>
+
+<section class="wrap" aria-label="แบรนด์ที่จำหน่าย">
+  <div class="brands" id="brands"></div>
+  <p class="note" style="margin-top:8px">เปลี่ยนเป็นโลโก้จริงเมื่อได้ไฟล์จากร้าน</p>
+</section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sh"><div><div class="bc">FAQ</div><h2>คำถามที่พบบ่อย</h2></div></div>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<section class="wrap"><div class="cta">
+  <div><div class="bc">Get a quote</div><p>ส่งรายการสินค้า ขนาด จำนวน มาทาง LINE ทีมงานจัดราคาให้</p></div>
+  <a class="btn b-ink" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots" style="color:var(--lg)"></i>LINE @379wstnz</a>
+</div></section>
+</main>
+
+<footer class="ft" id="contact"><div class="wrap">
+  <div class="fg">
+    <div><img class="logo-ft" src="assets/img/logo-mark.png" alt="" width="64" height="64"><p style="margin-top:16px;font-family:Kanit;font-weight:600;color:#fff">บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p><p style="font-size:14px;color:var(--mut-d)">คุณภาพดี บริการเยี่ยม พร้อมดูแลทุกงานไฟฟ้า</p></div>
+    <div><h4>ติดต่อเรา</h4><ul><li><i class="ph ph-phone"></i><a href="tel:0818179489">081-817-9489</a></li><li><i class="ph ph-envelope-simple"></i><a href="mailto:three.s.n.electric@gmail.com">three.s.n.electric@gmail.com</a></li><li><i class="ph ph-map-pin"></i>ที่อยู่ (รอข้อมูลจากร้าน)</li></ul></div>
+    <div><h4>ติดตามเรา</h4><ul><li><i class="ph-fill ph-facebook-logo"></i><a href="#" data-todo="facebook-url">ธรี.เอส.เอ็น.อิเล็คทริค</a></li><li><i class="ph-fill ph-chat-circle-dots"></i><a href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener">@379wstnz</a></li></ul></div>
+  </div>
+  <p class="copy">© บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด</p>
+</div></footer>
+<script src="assets/data.js"></script>
+<script>{
+const gal=document.getElementById('gal');
+gal.innerHTML = CATS.map((c,i)=>`<div class="it${i?'':' on'}">
+  <button aria-expanded="${!i}" aria-controls="b-${c.id}"><span class="num">0${i+1}</span><span class="ttl">${c.name}</span></button>
+  <div class="body" id="b-${c.id}">${svg(c.id,'drw drk')}
+    <div><div class="en">${c.en}</div><h3 style="font-size:24px;margin-top:4px">${c.name}</h3>
+    <dl>${c.spec.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+    <p class="bd">แบรนด์ <b>${brandOf(c)}</b></p>
+    <a class="btn b-or" href="${LINE}" target="_blank" rel="noopener">สอบถามราคา</a></div></div></div>`).join('');
+gal.addEventListener('click',e=>{const b=e.target.closest('.it>button');if(!b)return;
+  gal.querySelectorAll('.it').forEach(it=>{const on=it===b.parentElement;it.classList.toggle('on',on);it.firstElementChild.setAttribute('aria-expanded',on)})});
+document.getElementById('brands').innerHTML = BRANDS.map(b=>`<span class="bc">${b}</span>`).join('');
+document.getElementById('faqs').innerHTML = FAQ.map(([q,a])=>`<details><summary>${q}<i class="ph ph-plus"></i></summary><p>${a}</p></details>`).join('');
+}</script>
+</body>
+</html>
