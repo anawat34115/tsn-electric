@@ -59,7 +59,7 @@ const PH = {
  motor:{p:"c/c7/VEM_motor_Zwickau.png",by:"VEM motors GmbH",lic:"CC BY-SA 4.0",alt:"มอเตอร์ไฟฟ้า 3 เฟส",fit:"contain"},
  ctrl:{src:"assets/img/cat-ctrl.jpg",sm:"assets/img/cat-ctrl-640.jpg",alt:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์ สวิตช์ ปลั๊ก และปุ่มกด Schneider Electric"},
  lug:{src:"assets/img/cat-lug.jpg",sm:"assets/img/cat-lug-640.jpg",alt:"หางปลาและสลิปต่อสายไฟ T-Lug"},
- cable:{p:"c/c0/Green_electric_cable.jpg",by:"Gausanchennai",lic:"CC BY-SA 4.0",alt:"ม้วนสายไฟ"}
+ cable:{src:"assets/img/cat-eflex.jpg",sm:"assets/img/cat-eflex-640.jpg",alt:"ม้วนท่อ E-Flex วางเรียงที่หน้างาน"}
 };
 const phUrl = (id,w=500) => { const p=PH[id].p; return `${WM}${p}/${w}px-${p.split('/').pop()}`; };
 const phPage = id => "https://commons.wikimedia.org/wiki/File:" + PH[id].p.split('/').pop();
