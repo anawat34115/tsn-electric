@@ -8,6 +8,8 @@ const CATS = [
   spec:[["ชนิด","ท่อร้อยสายไฟ PVC"],["สี","เหลือง / ขาว"],["อุปกรณ์","ข้อต่อ ข้องอ บ็อกซ์ แคลมป์"]]},
  {id:"hdpe",name:"ท่อ HDPE และอุปกรณ์ประกอบท่อ",en:"HDPE Pipe & Fittings",brand:"TGG",
   spec:[["การใช้งาน","ร้อยสายไฟ / สายสื่อสาร ใต้ดิน"],["รูปแบบ","ท่อยาว 6 เมตร, 50 เมตร และ 100 เมตร"],["อุปกรณ์","ข้อต่อแบบสวม, แบบเกลียว, ปากแตร และข้อโค้ง 90 องศา"]]},
+ {id:"eflex",name:"ท่อ E-Flex Pipe (ท่ออีเฟล็ก)",en:"E-Flex Pipe",brand:"BWC",
+  spec:[["ขนาด","30 – 200 มม."],["การใช้งาน","ท่อร้อยสายเคเบิลใต้ดิน / ร้อยสายไฟแบบฝังดิน"]]},
  {id:"tray",name:"รางเดินสายไฟ วายเวย์ แลดเดอร์ เทรย์",en:"Wireway · Ladder · Tray",brand:"KJL",
   spec:[["ชนิด","Wireway / Cable Ladder / Cable Tray"],["ผิว","พ่นสี / ชุบกัลวาไนซ์จุ่มร้อน"],["อุปกรณ์","ข้องอ สามทาง ข้อลด ฝาปิด"],["อื่นๆ","Pull Box, สั่งผลิตตามขนาด"]]},
  {id:"motor",name:"มอเตอร์ไฟฟ้า",en:"Electric Motors",brand:"Brook Crompton",
@@ -52,6 +54,7 @@ const PH = {
  tray:{p:"5/5d/Cable_tray_with_cables.jpg",by:"Santeri Viinamäki",lic:"CC BY-SA 4.0",alt:"รางเคเบิลเทรย์ที่มีสายไฟวางอยู่"},
  steel:{p:"0/0e/Installing_conduit_at_a_power_facility_in_Queens._10-08-2019_%2848882438227%29.jpg",by:"MTA Capital Construction",lic:"CC BY 2.0",alt:"งานติดตั้งท่อร้อยสายไฟเหล็ก"},
  pvc:{p:"6/63/PVC_pressure.jpg",by:"Стрелец Игорь",lic:"CC BY 3.0",alt:"ท่อ PVC วางซ้อนกัน"},
+ eflex:{src:"assets/img/cat-eflex.jpg",sm:"assets/img/cat-eflex-640.jpg",alt:"ท่อ E-Flex แบบม้วนวางเรียงที่หน้างาน"},
  hdpe:{src:"assets/img/cat-hdpe.jpg",sm:"assets/img/cat-hdpe-640.jpg",alt:"ท่อ HDPE แบบม้วนและแบบท่อนที่หน้างาน"},
  motor:{p:"c/c7/VEM_motor_Zwickau.png",by:"VEM motors GmbH",lic:"CC BY-SA 4.0",alt:"มอเตอร์ไฟฟ้า 3 เฟส",fit:"contain"},
  ctrl:{src:"assets/img/cat-ctrl.jpg",sm:"assets/img/cat-ctrl-640.jpg",alt:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์ สวิตช์ ปลั๊ก และปุ่มกด Schneider Electric"},
@@ -63,6 +66,7 @@ const phPage = id => "https://commons.wikimedia.org/wiki/File:" + PH[id].p.split
 const photo = (id,cls="",eager=false) => `<img class="ph ${cls}${PH[id].fit?' ph-fit':''}" src="${PH[id].src||phUrl(id)}" srcset="${PH[id].src?`${PH[id].sm} 640w, ${PH[id].src} 1024w`:`${phUrl(id)} 500w, ${phUrl(id,960)} 960w`}" sizes="(min-width:960px) 480px, 100vw" alt="${PH[id].alt}" width="500" height="375" ${eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"${PH[id].src?'':` onerror="phFail(this,'${id}')"`}>`;
 const svg = (id) => photo(id);
 // ถ้าโหลดรูปจากภายนอกไม่ได้ (เช่นในพรีวิว claude.ai) ใช้ภาพลายเส้นแทน
+D.eflex=D.hdpe;
 function phFail(img,id){const s=document.createElement('div');s.className='ph-fb';s.innerHTML=`<svg class="drw" viewBox="0 0 240 160" aria-label="${PH[id].alt}">${D[id]||''}</svg>`;img.replaceWith(s)}
 document.addEventListener('DOMContentLoaded',()=>{
  // แบรนด์: เลื่อนอัตโนมัติ 2 แถว สวนทางกัน (หยุดเมื่อชี้เมาส์)
