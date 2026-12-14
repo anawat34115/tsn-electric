@@ -11,7 +11,7 @@ const CATS = [
  {id:"eflex",name:"ท่อ E-Flex Pipe (ท่ออีเฟล็ก)",en:"E-Flex Pipe",brand:"BWC",
   spec:[["ขนาด","30 – 200 มม."],["การใช้งาน","ท่อร้อยสายเคเบิลใต้ดิน / ร้อยสายไฟแบบฝังดิน"]]},
  {id:"tray",name:"รางเดินสายไฟ วายเวย์ แลดเดอร์ เทรย์",en:"Wireway · Ladder · Tray",brand:"KJL",
-  spec:[["ชนิด","Wireway / Cable Ladder / Cable Tray"],["ผิว","พ่นสี / ชุบกัลวาไนซ์จุ่มร้อน"],["อุปกรณ์","ข้องอ สามทาง ข้อลด ฝาปิด"],["อื่นๆ","Pull Box, สั่งผลิตตามขนาด"]]},
+  spec:[["ชนิด","Wireway / Cable Ladder / Cable Tray"],["ผิว","พ่นสี / ชุบกัลวาไนซ์"],["อุปกรณ์","ข้องอ สามทาง ข้อลด ฝาปิด"],["อื่นๆ","Pull Box, สั่งผลิตตามขนาด"]]},
  {id:"motor",name:"มอเตอร์ไฟฟ้า",en:"Electric Motors",brand:"Brook Crompton",
   spec:[["ชนิด","มอเตอร์ 3 เฟส"],["ประสิทธิภาพ","IE2 / IE3 / IE4"],["บริการ","เทียบสเปกรุ่นเดิม"]]},
  {id:"ctrl",name:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์",en:"Breakers & Control Gear",brand:"Schneider",
@@ -51,7 +51,7 @@ cable:`<circle class="p" cx="88" cy="80" r="62"/><circle class="t" cx="88" cy="8
 const WM = "https://thumb.wikimedia.org/wikipedia/commons/thumb/";
 const PH = {
  hero:{src:"assets/img/hero.jpg",sm:"assets/img/hero-640.jpg",alt:"อุปกรณ์ไฟฟ้า เบรกเกอร์ ตู้คอนโทรล สายไฟ และหางปลา"},
- tray:{p:"5/5d/Cable_tray_with_cables.jpg",by:"Santeri Viinamäki",lic:"CC BY-SA 4.0",alt:"รางเคเบิลเทรย์ที่มีสายไฟวางอยู่"},
+ tray:{src:"assets/img/cat-tray.jpg",sm:"assets/img/cat-tray-640.jpg",alt:"รางไวร์เวย์ รางเคเบิลแลดเดอร์ และรางเคเบิลเทรย์ KJL"},
  steel:{p:"0/0e/Installing_conduit_at_a_power_facility_in_Queens._10-08-2019_%2848882438227%29.jpg",by:"MTA Capital Construction",lic:"CC BY 2.0",alt:"งานติดตั้งท่อร้อยสายไฟเหล็ก"},
  pvc:{src:"assets/img/cat-pvc.jpg",sm:"assets/img/cat-pvc-640.jpg",alt:"ท่อร้อยสายไฟ PVC HACO สีขาว ดำ และเหลือง"},
  eflex:{src:"assets/img/cat-eflex.jpg",sm:"assets/img/cat-eflex-640.jpg",alt:"ท่อ E-Flex แบบม้วนวางเรียงที่หน้างาน"},
