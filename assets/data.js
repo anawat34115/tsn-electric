@@ -18,8 +18,8 @@ const CATS = [
   spec:[["อุปกรณ์ป้องกัน","เบรกเกอร์"],["ตู้ไฟฟ้า","ตู้โหลดเซ็นเตอร์ / ตู้คอนโทรล"],["สวิตช์ / ปลั๊ก","สวิตช์ ปลั๊ก เต้ารับ"],["อุปกรณ์ควบคุม","ปุ่มกด และอุปกรณ์ควบคุมไฟฟ้า"]]},
  {id:"lug",name:"หางปลาและเทอร์มินอลบล็อก",en:"Terminal Lugs & Blocks",brand:"T-Lug",
   spec:[["หางปลา","CL, R, RF, Y, YF"],["หัวเสียบ","ตัวผู้ / ตัวเมีย / PIN"],["ข้อต่อสาย","CS, BF, หัวหมวก N"],["เทอร์มินอลบล็อก","ราง DIN / ยึดสกรู"]]},
- {id:"cable",name:"สายไฟ สาย LAN",en:"Power & LAN Cables",brand:null,
-  spec:[["สายไฟ","THW, VAF, NYY, VCT"],["สาย LAN","CAT5e / CAT6"],["อุปกรณ์","หัว RJ45"]]}
+ {id:"cable",name:"สายไฟ สาย LAN",en:"Power & LAN Cables",brand:false,blist:"BCC, Yazaki, Phelps Dodge, S Super Cable",
+  spec:[["ยี่ห้อ","BCC, YAZAKI, Phelps\u00a0Dodge, S\u00a0Super\u00a0Cable และอื่น ๆ"],["ชนิดสายไฟ","THW, VCT, VAF, CV และอื่น ๆ (มอก.11-2553 / IEC 60502-1)"],["สาย LAN","CAT5e / CAT6"],["อุปกรณ์","หัว RJ45"]]}
 ];
 const BRANDS = [["SC","sc"],["Arrow Syndicate","arrow",1],["Schneider Electric","schneider"],["ABB","abb"],["KJL","kjl"],["Panasonic","panasonic"],
  ["HACO","haco"],["BCC Bangkok Cable","bcc"],["Thai Yazaki","thaiyazaki"],["UNION","union"],["LINK","link"],["T.LUG","tlug"],
@@ -56,10 +56,10 @@ const PH = {
  pvc:{p:"6/63/PVC_pressure.jpg",by:"Стрелец Игорь",lic:"CC BY 3.0",alt:"ท่อ PVC วางซ้อนกัน"},
  eflex:{src:"assets/img/cat-eflex.jpg",sm:"assets/img/cat-eflex-640.jpg",alt:"ท่อ E-Flex แบบม้วนวางเรียงที่หน้างาน"},
  hdpe:{src:"assets/img/cat-hdpe.jpg",sm:"assets/img/cat-hdpe-640.jpg",alt:"ท่อ HDPE แบบม้วนและแบบท่อนที่หน้างาน"},
- motor:{p:"c/c7/VEM_motor_Zwickau.png",by:"VEM motors GmbH",lic:"CC BY-SA 4.0",alt:"มอเตอร์ไฟฟ้า 3 เฟส",fit:"contain"},
+ motor:{p:"c/c7/VEM_motor_Zwickau.png",by:"VEM motors GmbH",lic:"CC BY-SA 4.0",alt:"มอเตอร์ไฟฟ้า 3 เฟส"},
  ctrl:{src:"assets/img/cat-ctrl.jpg",sm:"assets/img/cat-ctrl-640.jpg",alt:"เบรกเกอร์ ตู้โหลดเซ็นเตอร์ สวิตช์ ปลั๊ก และปุ่มกด Schneider Electric"},
  lug:{src:"assets/img/cat-lug.jpg",sm:"assets/img/cat-lug-640.jpg",alt:"หางปลาและสลิปต่อสายไฟ T-Lug"},
- cable:{src:"assets/img/cat-eflex.jpg",sm:"assets/img/cat-eflex-640.jpg",alt:"ม้วนท่อ E-Flex วางเรียงที่หน้างาน"}
+ cable:{src:"assets/img/cat-cable.jpg",sm:"assets/img/cat-cable-640.jpg",alt:"ตารางชนิดสายไฟฟ้าตามมาตรฐาน มอก.11-2553 และ IEC 60502-1 ของ BCC"}
 };
 const phUrl = (id,w=500) => { const p=PH[id].p; return `${WM}${p}/${w}px-${p.split('/').pop()}`; };
 const phPage = id => "https://commons.wikimedia.org/wiki/File:" + PH[id].p.split('/').pop();
