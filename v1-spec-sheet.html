@@ -113,6 +113,22 @@ section:has(>.wrap>.consult)>.wrap{max-width:none;padding:0}
 @media(min-width:960px){.consult{padding:56px max(24px,calc((100% - 1320px)/2))}}
 html[data-bg=black] .hero,html[data-bg=black] .about{background:#1B1D23}
 html[data-bg=black] .hero .panel,html[data-bg=black] .about .panel{background:none}
+/* delivery gallery */
+.work{padding-top:0}
+.wk-g{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:768px){.wk-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(min-width:1024px){.wk-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wk{all:unset;cursor:zoom-in;display:block;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;background:#2A2C33}
+.wk img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.wk span{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 12px;font-size:14px;line-height:1.4;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.wk:hover img{transform:scale(1.04)} .wk:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media(max-width:600px){.wk span{font-size:12px;padding:24px 8px 8px}}
+.wk-d{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:92vh;overflow:visible}
+.wk-d::backdrop{background:rgba(10,11,14,.88)}
+.wk-d img{display:block;max-width:100%;max-height:78vh;border-radius:12px;margin:0 auto}
+.wk-d p{color:#fff;text-align:center;margin-top:12px}
+.wk-x{position:absolute;top:8px;right:8px;box-shadow:0 2px 8px rgba(0,0,0,.3);width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#16171B;font-size:20px;cursor:pointer;display:grid;place-items:center}
+@media(prefers-reduced-motion:reduce){.wk img{transition:none}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -162,6 +178,11 @@ html[data-bg=black] .hero .panel,html[data-bg=black] .about .panel{background:no
   <div class="sec-t"><h2>ทำไมลูกค้าเลือก TSN ELECTRIC</h2></div>
   <div class="why-g" id="why-g"></div>
 </div></section>
+<section class="sec work" id="work" aria-labelledby="wk-t"><div class="wrap">
+  <div class="sec-t"><h2 id="wk-t">ภาพการจัดส่งสินค้า</h2><p>ส่งสินค้าถึงหน้างาน ทั้งกรุงเทพฯ และต่างจังหวัด</p></div>
+  <ul class="wk-g"><li><button type="button" class="wk" data-l="assets/img/work/w01-l.jpg"><img src="assets/img/work/w01.jpg" alt="ท่อ HDPE ม้วนใหญ่ ส่งหน้างาน" width="720" height="720" loading="lazy" decoding="async"><span>ท่อ HDPE ม้วนใหญ่ ส่งหน้างาน</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w02-l.jpg"><img src="assets/img/work/w02.jpg" alt="ท่อเหล็กร้อยสายไฟ" width="720" height="720" loading="lazy" decoding="async"><span>ท่อเหล็กร้อยสายไฟ</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w03-l.jpg"><img src="assets/img/work/w03.jpg" alt="ท่อเหล็ก สายไฟ และท่ออ่อน" width="720" height="720" loading="lazy" decoding="async"><span>ท่อเหล็ก สายไฟ และท่ออ่อน</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w04-l.jpg"><img src="assets/img/work/w04.jpg" alt="ท่ออ่อนร้อยสายไฟ" width="720" height="720" loading="lazy" decoding="async"><span>ท่ออ่อนร้อยสายไฟ</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w05-l.jpg"><img src="assets/img/work/w05.jpg" alt="ตู้โหลดเซ็นเตอร์ Schneider Square D" width="720" height="720" loading="lazy" decoding="async"><span>ตู้โหลดเซ็นเตอร์ Schneider Square D</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w06-l.jpg"><img src="assets/img/work/w06.jpg" alt="ท่ออ่อนเหล็กกันน้ำ Arrowtite" width="720" height="720" loading="lazy" decoding="async"><span>ท่ออ่อนเหล็กกันน้ำ Arrowtite</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w07-l.jpg"><img src="assets/img/work/w07.jpg" alt="ฟิตติ้ง SC" width="720" height="720" loading="lazy" decoding="async"><span>ฟิตติ้ง SC</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w08-l.jpg"><img src="assets/img/work/w08.jpg" alt="สายไฟ BCC" width="720" height="720" loading="lazy" decoding="async"><span>สายไฟ BCC</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w09-l.jpg"><img src="assets/img/work/w09.jpg" alt="รางเคเบิลเทรย์ ส่งหน้างาน จ.ระยอง" width="720" height="720" loading="lazy" decoding="async"><span>รางเคเบิลเทรย์ ส่งหน้างาน จ.ระยอง</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w10-l.jpg"><img src="assets/img/work/w10.jpg" alt="ท่อ PVC HACO ส่งหน้างาน จ.ชลบุรี" width="720" height="720" loading="lazy" decoding="async"><span>ท่อ PVC HACO ส่งหน้างาน จ.ชลบุรี</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w11-l.jpg"><img src="assets/img/work/w11.jpg" alt="รางเคเบิลเทรย์ ส่งหน้างาน จ.ชลบุรี" width="720" height="720" loading="lazy" decoding="async"><span>รางเคเบิลเทรย์ ส่งหน้างาน จ.ชลบุรี</span></button></li><li><button type="button" class="wk" data-l="assets/img/work/w12-l.jpg"><img src="assets/img/work/w12.jpg" alt="รางเคเบิลเทรย์และสายไฟ" width="720" height="720" loading="lazy" decoding="async"><span>รางเคเบิลเทรย์และสายไฟ</span></button></li></ul>
+</div></section>
+<dialog class="wk-d" id="wk-d" aria-label="ภาพการจัดส่งสินค้า"><form method="dialog"><button class="wk-x" aria-label="ปิด">✕</button></form><img alt=""><p></p></dialog>
 <section><div class="wrap"><div class="consult">
   <div><h2>เรื่องอุปกรณ์ไฟฟ้า <span>ให้เราดูแล</span></h2><p>งานติดตั้งเล็ก งานผู้รับเหมา งานโรงงาน หรือโครงการใหญ่ ส่งรายการสินค้ามาทาง LINE เราพร้อมแนะนำและเสนอราคาให้</p></div>
   <a class="btn b-ln" href="https://line.me/R/ti/p/@379wstnz" target="_blank" rel="noopener"><i class="ph-fill ph-chat-circle-dots"></i>LINE @379wstnz</a>
@@ -192,5 +213,6 @@ document.getElementById('cards').innerHTML = CATS.map(c=>`<article class="card">
   <a class="btn b-or" href="${LINE}" target="_blank" rel="noopener">สอบถามราคา</a></article>`).join('');
 document.getElementById('faqs').innerHTML = FAQ.map(([q,a],i)=>`<details ${i?'':'open'}><summary>${q}<i class="ph ph-plus"></i></summary><p>${a}</p></details>`).join('');
 }</script>
+<script>{const d=document.getElementById('wk-d');if(d&&d.showModal){const im=d.querySelector('img'),p=d.querySelector('p');document.querySelectorAll('.wk').forEach(b=>b.addEventListener('click',()=>{const c=b.querySelector('span').textContent;im.src=b.dataset.l;im.alt=c;p.textContent=c;d.showModal()}));d.addEventListener('click',e=>{if(e.target===d)d.close()})}}</script>
 </body>
 </html>
