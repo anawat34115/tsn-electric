@@ -186,11 +186,11 @@ def about():
                                   "icon_vertical_offset": S(9)}, gap=4)
     col = lambda ch: C({"flex_gap": GAP(8), "width": S(47, '%'), "width_mobile": S(100, '%')}, ch)
     vm = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_justify_content": "space-between", "flex_gap": GAP(48, 24),
-            "width": S(100, '%'), "max_width": S(960), "padding": D(32, 0, 0, 0), "_margin": D(16, 0, 0, 0),
+            "width": S(960), "width_tablet": S(100, '%'), "padding": D(32, 0, 0, 0), "_margin": D(16, 0, 0, 0),
             "border_border": "solid", "border_width": D(1, 0, 0, 0), "border_color": HL}, [
         col([H('วิสัยทัศน์', 'h3', ORD, 18, 600), P('เป็นผู้จัดจำหน่ายอุปกรณ์ไฟฟ้าที่ลูกค้าไว้วางใจ ด้วยสินค้าและบริการที่มีคุณภาพ และเติบโตไปพร้อมกับลูกค้าและพันธมิตรทางธุรกิจ', '#3C3E45', 16)]),
         col([H('พันธกิจ', 'h3', ORD, 18, 600), mission])])
-    top = C({"flex_gap": GAP(16), "width": S(100, '%'), "max_width": S(760), "flex_align_items": "center"}, [
+    top = C({"flex_gap": GAP(16), "width": S(760), "width_tablet": S(100, '%'), "flex_align_items": "center"}, [
         H('เกี่ยวกับเรา', 'h2', ORD, 32, 600, HEAD, 1.3, 28, 24, 'center'),
         H('TSN ELECTRIC – ศูนย์จำหน่ายอุปกรณ์ไฟฟ้า ครบวงจร', 'p', TX, 17, 600, HEAD, 1.5, None, 16, 'center'),
         P('บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด (TSN ELECTRIC) จำหน่ายอุปกรณ์ไฟฟ้าที่คัดสรรคุณภาพ สำหรับงานติดตั้งระบบไฟฟ้า งานก่อสร้าง งานโรงงานอุตสาหกรรม และงานโครงการ', '#3C3E45', 16, align='center'),
@@ -282,16 +282,21 @@ FAQ = [("ขอใบเสนอราคาได้อย่างไร?", "
        ("รับงานโครงการหรือสั่งจำนวนมากไหม?", "รับ เราดูแลทั้งช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และลูกค้าโครงการ ส่งรายการวัสดุมาให้ทีมงานเสนอราคาได้เลย"),
        ("รางเดินสายไฟสั่งขนาดพิเศษได้ไหม?", "สอบถามขนาด วัสดุ และผิวที่ต้องการได้ทาง LINE ทีมงานจะเช็กให้")]
 def faq():
-    acc = W('toggle', {"tabs": [{"_id": nid(), "tab_title": q, "tab_content": '<p>%s</p>' % a} for q, a in FAQ],
-                       "selected_icon": {"value": "fas fa-plus", "library": "fa-solid"},
-                       "selected_active_icon": {"value": "fas fa-minus", "library": "fa-solid"},
-                       "title_html_tag": "h3", "icon_align": "right", "border_width": S(0), "space_between": S(16),
-                       "title_background": PAPER, "title_color": TX, "tab_active_color": ORD, "icon_color": OR, "icon_active_color": OR,
-                       "title_padding": D(20, 24), "content_background_color": PAPER, "content_color": MU, "content_padding": D(0, 24, 24, 24),
-                       "box_shadow_box_shadow_type": "", **typo(HEAD, 17, 600, 1.4, None, 16, pre='title_typography'),
-                       **typo(BODY, 16, 400, 1.7, pre='content_typography'),
-                       "_border_radius": D(16)})
-    box = C({"width": S(100, '%'), "max_width": S(840)}, [acc])
+    items = []
+    for q, a in FAQ:
+        t = W('toggle', {"tabs": [{"_id": nid(), "tab_title": TH(q), "tab_content": '<p>%s</p>' % TH(a)}],
+                         "selected_icon": {"value": "fas fa-plus", "library": "fa-solid"},
+                         "selected_active_icon": {"value": "fas fa-times", "library": "fa-solid"},
+                         "title_html_tag": "h3", "icon_align": "right", "border_width": S(0), "space_between": S(0),
+                         "title_background": PAPER, "title_color": TX, "tab_active_color": TX, "icon_color": OR, "icon_active_color": OR,
+                         "icon_space": S(16), "title_padding": D(28, 32), "title_padding_mobile": D(20, 20),
+                         "content_background_color": PAPER, "content_color": MU,
+                         "content_padding": D(0, 32, 28, 32), "content_padding_mobile": D(0, 20, 20, 20),
+                         **typo(HEAD, 18, 600, 1.45, None, 16, pre='title_typography'),
+                         **typo(BODY, 17, 400, 1.75, None, 15, pre='content_typography')})
+        items.append(C({"width": S(100, '%'), "background_background": "classic", "background_color": PAPER,
+                        "border_radius": D(16), "overflow": "hidden"}, [t]))
+    box = C({"width": S(840), "width_tablet": S(100, '%'), "flex_gap": GAP(16)}, items)
     return band([sec_head('คำถามที่พบบ่อย'), box], PAGE, anchor='faq', inner_extra={"flex_align_items": "center"})
 
 # ---------------- footer ----------------
