@@ -115,7 +115,7 @@ def brand_lockup(size=48, sub=True, color='#FFFFFF', subc=MUD):
              'p', color, 14, 600, HEAD, 1.4, None, 12, 'start',
              {"_element_width": "auto", "_padding": D(0, 0, 0, 12), "_border_border": "solid", "_border_width": D(0, 0, 0, 1), "_border_color": LINE_C})
     return C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center", "flex_gap": GAP(12),
-              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(76, '%')}, [logo, name])
+              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(70, '%')}, [logo, name])
 
 def header():
     nav = ICON_LIST([(t, None, u, False) for t, u in [('หน้าแรก', '/'), ('เกี่ยวกับเรา', '#about'), ('สินค้า', '#products'),
@@ -125,9 +125,9 @@ def header():
     cont = ICON_LIST([('081-817-9489', 'fas fa-phone', 'tel:0818179489', False), ('@379wstnz', 'fab fa-line', LINE, True)],
                      '#FFFFFF', OR, 14, True, {"space_between": S(24), "hide_tablet": "hidden-tablet", "hide_mobile": "hidden-mobile",
                                                "_element_width": "auto"}, weight=600)
-    mline = BTN('LINE', LINE, 'line', 'fab fa-line', True, 'right', {"hide_desktop": "hidden-desktop", "_element_width": "auto"}, small=True)
+    mline = BTN('LINE', LINE, 'line', 'fab fa-line', True, 'right', {"hide_desktop": "hidden-desktop", "_element_width": "auto", "text_padding_mobile": D(10, 12), "icon_indent": S(6)}, small=True)
     right = C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center",
-               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(24, '%')},
+               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(30, '%')},
               [nav, cont, mline])
     row = C({"content_width": "boxed", "boxed_width": S(BOX), "flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap",
              "flex_justify_content": "space-between", "flex_align_items": "center", "flex_gap": GAP(16), "width": S(100, '%'),
