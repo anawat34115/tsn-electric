@@ -43,7 +43,7 @@ def C(s, ch=None, tag=None):
 # Thai words that must not break mid-word
 _NW = sorted(['ครบวงจร', 'อุปกรณ์ไฟฟ้า', 'ช่างไฟฟ้า', 'ผู้รับเหมา', 'งานโครงการ', 'ระบบไฟฟ้า', 'ใบเสนอราคา', 'จัดจำหน่าย',
               'ชั้นนำ', 'เกี่ยวกับเรา', 'วิสัยทัศน์', 'พันธกิจ', 'อิเล็คทริค', 'ตู้โหลดเซ็นเตอร์', 'เทอร์มินอลบล็อก',
-              'ท่อร้อยสายไฟ', 'รางเดินสายไฟ', 'อุปกรณ์ประกอบท่อ', 'ความไว้วางใจ', 'มืออาชีพ', 'ต่างจังหวัด', 'หน้างาน'], key=len, reverse=True)
+              'ท่อร้อยสายไฟ', 'รางเดินสายไฟ', 'อุปกรณ์ประกอบท่อ', 'ความไว้วางใจ', 'มืออาชีพ', 'ต่างจังหวัด', 'หน้างาน', 'จบในที่เดียว'], key=len, reverse=True)
 _NWRE = re.compile('|'.join(_NW))
 def TH(t): return _NWRE.sub(lambda m: '<span style="white-space:nowrap">%s</span>' % m.group(0), t)
 
@@ -174,7 +174,7 @@ def carousel(keys, rtl=False):
                                 "image_spacing_custom_mobile": S(12), "image_border_radius": D(12), "link_to": "none", "caption_type": ""})
 def brands():
     return band([H('แบรนด์ชั้นนำที่เราจัดจำหน่าย', 'h2', '#FFFFFF', 28, 600, HEAD, 1.3, 26, 22, 'center'),
-                 C({"flex_gap": GAP(16), "width": S(100, '%')}, [carousel(BR[:9]), carousel(BR[9:] + BR[:1], True)])],
+                 C({"flex_gap": GAP(16), "width": S(100, '%')}, [carousel(BR[:9]), carousel(BR[9:], True)])],
                 PAGE, (48, 48, 40), inner_extra={"flex_gap": GAP(24)})
 
 # ---------------- about ----------------
@@ -208,10 +208,10 @@ def parse_cats():
         cats.append(dict(id=cid, name=name, en=en, brand=None if brand in ('false', 'null') else brand.strip('"'), spec=json.loads(spec)))
     return cats
 def spec_table(rows):
-    tr = ''.join('<tr><td style="padding:8px 8px 8px 0;border-top:1px solid %s;color:%s;width:40%%;vertical-align:top;line-height:1.5">%s</td>'
-                 '<td style="padding:8px 0;border-top:1px solid %s;color:%s;font-weight:500;vertical-align:top;line-height:1.5">%s</td></tr>'
+    tr = ''.join('<tr><td style="padding:8px 8px 8px 0;border:0;border-top:1px solid %s;background:transparent;color:%s;width:40%%;vertical-align:top;line-height:1.5">%s</td>'
+                 '<td style="padding:8px 0;border:0;border-top:1px solid %s;background:transparent;color:%s;font-weight:500;vertical-align:top;line-height:1.5">%s</td></tr>'
                  % (HL, MU, k, HL, TX, v) for k, v in rows)
-    return '<table style="width:100%%;border-collapse:collapse;margin:0;border:0">%s</table>' % tr
+    return '<table style="width:100%%;border-collapse:collapse;margin:0;border:0;background:transparent">%s</table>' % tr
 def card(c):
     ch = []
     if c['brand']: ch.append(H(c['brand'], 'p', '#2B2D33', 18, 700, COND, 1.2))
@@ -228,7 +228,7 @@ def card(c):
               "border_border": "solid", "border_width": D(0, 0, 0, 4), "border_color": OR}, ch, 'article')
 def products():
     cards = [card(c) for c in parse_cats()]
-    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(24), "flex_align_items": "stretch", "width": S(100, '%')}, cards)
+    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(24), "flex_align_items": "stretch", "flex_justify_content": "space-between", "width": S(100, '%')}, cards)
     return band([sec_head('สินค้าของเรา', '9 กลุ่มสินค้าสำหรับงานติดตั้งระบบไฟฟ้า'), grid], PAGE, anchor='products')
 
 # ---------------- why ----------------
@@ -246,7 +246,7 @@ def why():
                            "description_text": d, "title_size": "h3", "text_align": "left", "primary_color": OR, "icon_size": S(28),
                            "icon_space": S(12), "title_color": TX, "description_color": MU, "title_bottom_space": S(4),
                            **typo(HEAD, 17, 600, 1.35, pre='title_typography'), **typo(BODY, 14, 400, 1.6, pre='description_typography')})]))
-    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(16), "flex_align_items": "stretch", "width": S(100, '%')}, items)
+    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(16), "flex_align_items": "stretch", "flex_justify_content": "space-between", "width": S(100, '%')}, items)
     return band([sec_head('ทำไมลูกค้าเลือก TSN ELECTRIC'), grid], PAGE, (0, 0, 0), anchor='why', extra={"padding": D(0, 0, 80, 0),
                 "padding_tablet": D(0, 0, 64, 0), "padding_mobile": D(0, 0, 56, 0)})
 
@@ -258,11 +258,11 @@ def work():
         k = 'w%02d' % i
         tiles.append(IMAGE(k, {"image": {**IMG(k)}, "link_to": "custom", "link": L(M[k + '-l']['url']), "open_lightbox": "yes",
                                "caption_source": "custom", "caption": c, "caption_align": "left", "text_color": SUBL,
-                               **typo(BODY, 14, 400, 1.4, None, 12, pre='caption_typography'), "caption_space": S(8),
+                               **typo(BODY, 14, 400, 1.4, None, 12, pre='caption_typography'), "caption_typography_font_style": "normal", "caption_space": S(8),
                                "image_border_radius": D(16),
                                "_element_width": "initial", "_element_custom_width": S(23.5, '%'), "_element_custom_width_tablet": S(31.5, '%'),
                                "_element_custom_width_mobile": S(48, '%')}))
-    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(16, 24), "flex_gap_mobile": GAP(12, 16), "width": S(100, '%')}, tiles)
+    grid = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_gap": GAP(16, 24), "flex_gap_mobile": GAP(12, 16), "flex_justify_content": "space-between", "width": S(100, '%')}, tiles)
     return band([sec_head('ภาพการจัดส่งสินค้า', 'ส่งสินค้าถึงหน้างาน ทั้งกรุงเทพฯ และต่างจังหวัด'), grid], PAGE, (0, 0, 0), anchor='work',
                 extra={"padding": D(0, 0, 80, 0), "padding_tablet": D(0, 0, 64, 0), "padding_mobile": D(0, 0, 56, 0)})
 
@@ -297,7 +297,7 @@ def faq():
 # ---------------- footer ----------------
 def footer():
     c1 = C({"flex_gap": GAP(12), "width": S(40, '%'), "width_mobile": S(100, '%')}, [
-        IMAGE('logo', {"width": S(64), "_element_width": "auto", "image": {**IMG('logo'), "alt": "โลโก้ บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด"}}),
+        IMAGE('logo', {"width": S(64), "align": "left", "_element_width": "auto", "image": {**IMG('logo'), "alt": "โลโก้ บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด"}}),
         H('บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด', 'p', '#FFFFFF', 16, 600, HEAD, 1.4),
         P('TSN ELECTRIC – เรื่องอุปกรณ์ไฟฟ้า ให้เราดูแล', MUD, 14)])
     c2 = C({"flex_gap": GAP(16), "width": S(32, '%'), "width_tablet": S(28, '%'), "width_mobile": S(100, '%')}, [
