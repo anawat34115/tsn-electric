@@ -43,7 +43,7 @@ def C(s, ch=None, tag=None):
 # Thai words that must not break mid-word
 _NW = sorted(['ครบวงจร', 'อุปกรณ์ไฟฟ้า', 'ช่างไฟฟ้า', 'ผู้รับเหมา', 'งานโครงการ', 'ระบบไฟฟ้า', 'ใบเสนอราคา', 'จัดจำหน่าย',
               'ชั้นนำ', 'เกี่ยวกับเรา', 'วิสัยทัศน์', 'พันธกิจ', 'อิเล็คทริค', 'ตู้โหลดเซ็นเตอร์', 'เทอร์มินอลบล็อก',
-              'ท่อร้อยสายไฟ', 'รางเดินสายไฟ', 'อุปกรณ์ประกอบท่อ', 'ความไว้วางใจ', 'มืออาชีพ', 'ต่างจังหวัด', 'หน้างาน', 'จบในที่เดียว'], key=len, reverse=True)
+              'ท่อร้อยสายไฟ', 'รางเดินสายไฟ', 'อุปกรณ์ประกอบท่อ', 'ความไว้วางใจ', 'มืออาชีพ', 'ต่างจังหวัด', 'หน้างาน', 'จบในที่เดียว', 'ความต้องการ', 'หนาพิเศษ', 'ท่ออ่อนเหล็ก', 'ท่ออ่อนกันน้ำ', 'ล็อคนัท', 'คอนดูทบอดี้', 'IEC 60502-1', 'มอก.11-2553', 'งบประมาณ'], key=len, reverse=True)
 _NWRE = re.compile('|'.join(_NW))
 def TH(t): return _NWRE.sub(lambda m: '<span style="white-space:nowrap">%s</span>' % m.group(0), t)
 
@@ -115,7 +115,7 @@ def brand_lockup(size=48, sub=True, color='#FFFFFF', subc=MUD):
              'p', color, 14, 600, HEAD, 1.4, None, 12, 'start',
              {"_element_width": "auto", "_padding": D(0, 0, 0, 12), "_border_border": "solid", "_border_width": D(0, 0, 0, 1), "_border_color": LINE_C})
     return C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center", "flex_gap": GAP(12),
-              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(80, '%')}, [logo, name])
+              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(76, '%')}, [logo, name])
 
 def header():
     nav = ICON_LIST([(t, None, u, False) for t, u in [('หน้าแรก', '/'), ('เกี่ยวกับเรา', '#about'), ('สินค้า', '#products'),
@@ -127,7 +127,7 @@ def header():
                                                "_element_width": "auto"}, weight=600)
     mline = BTN('LINE', LINE, 'line', 'fab fa-line', True, 'right', {"hide_desktop": "hidden-desktop", "_element_width": "auto"}, small=True)
     right = C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center",
-               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(20, '%')},
+               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(24, '%')},
               [nav, cont, mline])
     row = C({"content_width": "boxed", "boxed_width": S(BOX), "flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap",
              "flex_justify_content": "space-between", "flex_align_items": "center", "flex_gap": GAP(16), "width": S(100, '%'),
@@ -240,9 +240,9 @@ WHY = [('fas fa-layer-group', 'สินค้าหลากหลาย', 'ร
 def why():
     items = []
     for ic, t, d in WHY:
-        items.append(C({"padding": D(24), "background_background": "classic", "background_color": PAPER, "border_radius": D(16),
+        items.append(C({"padding": D(24), "padding_mobile": D(20), "background_background": "classic", "background_color": PAPER, "border_radius": D(16),
                         "width": S(18.5, '%'), "width_tablet": S(31.5, '%'), "width_mobile": S(100, '%')}, [
-            W('icon-box', {"selected_icon": {"value": ic, "library": "fa-solid"}, "view": "default", "position": "top", "title_text": t,
+            W('icon-box', {"selected_icon": {"value": ic, "library": "fa-solid"}, "view": "default", "position": "top", "position_mobile": "left", "title_text": t,
                            "description_text": d, "title_size": "h3", "text_align": "left", "primary_color": OR, "icon_size": S(28),
                            "icon_space": S(12), "title_color": TX, "description_color": MU, "title_bottom_space": S(4),
                            **typo(HEAD, 17, 600, 1.35, pre='title_typography'), **typo(BODY, 14, 400, 1.6, pre='description_typography')})]))
