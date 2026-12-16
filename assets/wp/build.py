@@ -112,10 +112,10 @@ def brand_lockup(size=48, sub=True, color='#FFFFFF', subc=MUD):
     logo = IMAGE('logo', {"width": S(size), "width_mobile": S(40), "_element_width": "auto", "link_to": "custom", "link": L('/'),
                           "image": {**IMG('logo'), "alt": "หน้าแรก บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด"}})
     name = H('บริษัท ธรี.เอส.เอ็น. อิเล็คทริค จำกัด' + ('<br><span style="font-family:\'IBM Plex Sans Thai\';font-weight:500;font-size:0.82em;color:%s;white-space:nowrap">THREE.S.N. ELECTRIC CO., LTD.</span>' % subc if sub else ''),
-             'p', color, 14, 600, HEAD, 1.4, None, 13, 'start',
+             'p', color, 14, 600, HEAD, 1.4, None, 12, 'start',
              {"_element_width": "auto", "_padding": D(0, 0, 0, 12), "_border_border": "solid", "_border_width": D(0, 0, 0, 1), "_border_color": LINE_C})
     return C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center", "flex_gap": GAP(12),
-              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(78, '%')}, [logo, name])
+              "width": S(40, '%'), "width_tablet": S(70, '%'), "width_mobile": S(80, '%')}, [logo, name])
 
 def header():
     nav = ICON_LIST([(t, None, u, False) for t, u in [('หน้าแรก', '/'), ('เกี่ยวกับเรา', '#about'), ('สินค้า', '#products'),
@@ -127,7 +127,7 @@ def header():
                                                "_element_width": "auto"}, weight=600)
     mline = BTN('LINE', LINE, 'line', 'fab fa-line', True, 'right', {"hide_desktop": "hidden-desktop", "_element_width": "auto"}, small=True)
     right = C({"flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap", "flex_align_items": "center",
-               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(22, '%')},
+               "flex_justify_content": "flex-end", "flex_gap": GAP(40), "width": S(60, '%'), "width_tablet": S(30, '%'), "width_mobile": S(20, '%')},
               [nav, cont, mline])
     row = C({"content_width": "boxed", "boxed_width": S(BOX), "flex_direction": "row", "flex_wrap": "nowrap", "flex_wrap_mobile": "nowrap",
              "flex_justify_content": "space-between", "flex_align_items": "center", "flex_gap": GAP(16), "width": S(100, '%'),
@@ -139,7 +139,7 @@ def header():
 # ---------------- hero ----------------
 def trust(icon, text):
     return W('icon-box', {"selected_icon": {"value": icon, "library": "fa-solid"}, "view": "stacked", "shape": "square",
-                          "position": "left", "title_text": text, "description_text": "", "title_size": "p",
+                          "position": "left", "position_tablet": "left", "position_mobile": "left", "text_align": "left", "text_align_mobile": "left", "title_text": text, "description_text": "", "title_size": "p",
                           "primary_color": ORS, "secondary_color": ORD, "icon_size": S(20), "icon_padding": S(10),
                           "border_radius": D(8), "icon_space": S(12), "content_vertical_alignment": "middle",
                           "title_color": TX, **typo(BODY, 14, 500, 1.4, pre='title_typography'),
