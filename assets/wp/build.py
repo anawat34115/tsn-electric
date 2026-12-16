@@ -167,15 +167,15 @@ def hero():
 BR = ["sc", "arrow", "schneider", "abb", "kjl", "panasonic", "haco", "bcc", "thaiyazaki", "union", "link", "tlug", "3m", "teeflex", "bandex", "fastenic", "tend"]
 def carousel(keys, rtl=False):
     return W('image-carousel', {"carousel": [IMG('tile-' + k) for k in keys], "thumbnail_size": "full",
-                                "slides_to_show": "7", "slides_to_show_tablet": "5", "slides_to_show_mobile": "3",
+                                "slides_to_show": "8", "slides_to_show_tablet": "5", "slides_to_show_mobile": "3",
                                 "slides_to_scroll": "1", "navigation": "none", "autoplay": "yes", "pause_on_hover": "yes",
                                 "pause_on_interaction": "yes", "autoplay_speed": 2200, "infinite": "yes", "speed": 700,
                                 "direction": "rtl" if rtl else "ltr", "image_spacing": "custom", "image_spacing_custom": S(16),
                                 "image_spacing_custom_mobile": S(12), "image_border_radius": D(12), "link_to": "none", "caption_type": ""})
 def brands():
     return band([H('แบรนด์ชั้นนำที่เราจัดจำหน่าย', 'h2', '#FFFFFF', 28, 600, HEAD, 1.3, 26, 22, 'center'),
-                 C({"flex_gap": GAP(16), "width": S(100, '%')}, [carousel(BR[:9]), carousel(BR[9:], True)])],
-                PAGE, (48, 48, 40), inner_extra={"flex_gap": GAP(24)})
+                 C({"flex_gap": GAP(16), "width": S(100, '%')}, [carousel(BR[:9] * 2), carousel(BR[9:] * 2, True)])],
+                PAGE, (48, 48, 40), inner_extra={"flex_gap": GAP(24), "content_width": "full", "padding": D(0, 16), "padding_mobile": D(0, 12)})
 
 # ---------------- about ----------------
 def about():
