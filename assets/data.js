@@ -1,6 +1,6 @@
 {const b=new URLSearchParams(location.search).get("bg");if(b)document.documentElement.dataset.bg=b;}
 // กลุ่มสินค้า — แก้ที่นี่ที่เดียว (brand:null = รอร้านยืนยัน)
-const LINE = "https://line.me/R/ti/p/@379wstnz";
+const LINE = "https://line.me/R/ti/p/@tsnelectric";
 const CATS = [
  {id:"steel",name:"ท่อเหล็กและอุปกรณ์ประกอบท่อ",en:"Steel Conduit & Fittings",brand:false,blist:"Panasonic, Arrow, Union",
   spec:[["ยี่ห้อท่อ","Panasonic, Arrow, Union และอื่น ๆ"],["ชนิดท่อ","บาง (EMT), หนา (IMC), หนาพิเศษ (RSC), ท่ออ่อนเหล็ก, ท่ออ่อนกันน้ำ"],["ยี่ห้อฟิตติ้ง","SC, SEC และอื่น ๆ"],["อุปกรณ์ฟิตติ้ง","แคลมป์จับท่อ 2 ขา, บุชชิ่ง, ล็อคนัท, คอนดูทบอดี้ L.B., L.L และอื่น ๆ"],["งานภายนอก","อุปกรณ์ชุบกัลวาไนซ์ (HDG)"]]},
@@ -26,7 +26,7 @@ const BRANDS = [["SC","sc"],["Arrow Syndicate","arrow",1],["Schneider Electric",
  ["3M","3m"],["TEEFLEX","teeflex"],["BANDEX","bandex"],["Fastenic","fastenic"],["tend","tend"]];
 const brandTile = ([n,f,dark]) => `<div class="bl${dark?' bl-d':''}"><img src="assets/img/brands/${f}.png" alt="${n}" loading="lazy" decoding="async"></div>`;
 const FAQ = [
- ["ขอใบเสนอราคาได้อย่างไร?","ส่งรายการสินค้า ขนาด และจำนวนมาทาง LINE @379wstnz หรืออีเมล three.s.n.electric@gmail.com ทีมงานจะจัดราคาส่งกลับให้"],
+ ["ขอใบเสนอราคาได้อย่างไร?","ส่งรายการสินค้า ขนาด และจำนวนมาทาง LINE @tsnelectric หรืออีเมล three.s.n.electric@gmail.com ทีมงานจะจัดราคาส่งกลับให้"],
  ["มีสินค้าแบรนด์อะไรบ้าง?","เรามีสินค้าจากแบรนด์ชั้นนำ เช่น Schneider Electric, ABB, KJL, SC, Arrow Syndicate, Panasonic, HACO, BCC, Thai Yazaki และ LINK สอบถามรุ่นที่ต้องการได้ทาง LINE"],
  ["รับงานโครงการหรือสั่งจำนวนมากไหม?","รับ เราดูแลทั้งช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และลูกค้าโครงการ ส่งรายการวัสดุมาให้ทีมงานเสนอราคาได้เลย"],
  ["รางเดินสายไฟสั่งขนาดพิเศษได้ไหม?","สอบถามขนาด วัสดุ และผิวที่ต้องการได้ทาง LINE ทีมงานจะเช็กให้"]

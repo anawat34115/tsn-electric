@@ -8,7 +8,7 @@ PAGE = '#34373D'; TOP = '#1A1C20'; LINE_C = '#2C2F37'; PAPER = '#FFFFFF'; INK = 
 TX = '#16171B'; MU = '#5C5F68'; MUD = '#A9ABB3'; SUBL = '#C9CBD1'; HL = '#E2E2E6'
 OR = '#F26A1B'; ORH = '#FF7D33'; ORD = '#C24E0C'; ORS = '#FCE3D2'; LG = '#06C755'; LGH = '#05B34C'
 HEAD = 'Kanit'; BODY = 'IBM Plex Sans Thai'; COND = 'Barlow Condensed'
-LINE = 'https://line.me/R/ti/p/@379wstnz'
+LINE = 'https://line.me/R/ti/p/@tsnelectric'
 ADDR = '2/382 ซอยนิมิตรใหม่ 1 แขวงมีนบุรี เขตมีนบุรี กรุงเทพมหานคร 10510'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=' + urllib.parse.quote(ADDR)
 BOX = 1368
@@ -122,7 +122,7 @@ def header():
                                                      ('คำถามที่พบบ่อย', '#faq'), ('ติดต่อเรา', '#contact')]],
                     '#FFFFFF', OR, 15, True, {"space_between": S(32), "hide_tablet": "hidden-tablet", "hide_mobile": "hidden-mobile",
                                               "_element_width": "auto"}, fam=HEAD, weight=500)
-    cont = ICON_LIST([('081-817-9489', 'fas fa-phone', 'tel:0818179489', False), ('@379wstnz', 'fab fa-line', LINE, True)],
+    cont = ICON_LIST([('081-817-9489', 'fas fa-phone', 'tel:0818179489', False), ('@tsnelectric', 'fab fa-line', LINE, True)],
                      '#FFFFFF', OR, 14, True, {"space_between": S(24), "hide_tablet": "hidden-tablet", "hide_mobile": "hidden-mobile",
                                                "_element_width": "auto"}, weight=600)
     mline = BTN('LINE', LINE, 'line', 'fab fa-line', True, 'right', {"hide_desktop": "hidden-desktop", "_element_width": "auto", "text_padding_mobile": D(10, 12), "icon_indent": S(6)}, small=True)
@@ -273,11 +273,11 @@ def consult():
         P('งานติดตั้งเล็ก งานผู้รับเหมา งานโรงงาน หรือโครงการใหญ่ ส่งรายการสินค้ามาทาง LINE เราพร้อมแนะนำและเสนอราคาให้', MUD, 16,
           extra={"_element_width": "initial", "_element_custom_width": S(560), "_element_custom_width_mobile": S(100, '%')})])
     row = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_justify_content": "space-between", "flex_align_items": "center",
-             "flex_gap": GAP(24), "width": S(100, '%')}, [left, BTN('LINE @379wstnz', LINE, 'line', 'fab fa-line', True, extra={"_element_width": "auto"})])
+             "flex_gap": GAP(24), "width": S(100, '%')}, [left, BTN('LINE @tsnelectric', LINE, 'line', 'fab fa-line', True, extra={"_element_width": "auto"})])
     return band([row], INK, (56, 48, 48))
 
 # ---------------- FAQ ----------------
-FAQ = [("ขอใบเสนอราคาได้อย่างไร?", "ส่งรายการสินค้า ขนาด และจำนวนมาทาง LINE @379wstnz หรืออีเมล three.s.n.electric@gmail.com ทีมงานจะจัดราคาส่งกลับให้"),
+FAQ = [("ขอใบเสนอราคาได้อย่างไร?", "ส่งรายการสินค้า ขนาด และจำนวนมาทาง LINE @tsnelectric หรืออีเมล three.s.n.electric@gmail.com ทีมงานจะจัดราคาส่งกลับให้"),
        ("มีสินค้าแบรนด์อะไรบ้าง?", "เรามีสินค้าจากแบรนด์ชั้นนำ เช่น Schneider Electric, ABB, KJL, SC, Arrow Syndicate, Panasonic, HACO, BCC, Thai Yazaki และ LINK สอบถามรุ่นที่ต้องการได้ทาง LINE"),
        ("รับงานโครงการหรือสั่งจำนวนมากไหม?", "รับ เราดูแลทั้งช่างไฟฟ้า ผู้รับเหมา ร้านค้า โรงงาน และลูกค้าโครงการ ส่งรายการวัสดุมาให้ทีมงานเสนอราคาได้เลย"),
        ("รางเดินสายไฟสั่งขนาดพิเศษได้ไหม?", "สอบถามขนาด วัสดุ และผิวที่ต้องการได้ทาง LINE ทีมงานจะเช็กให้")]
@@ -313,7 +313,7 @@ def footer():
                   extra={"icon_self_vertical_align": "flex-start", "icon_vertical_offset": S(3), "text_indent": S(12)})])
     c3 = C({"flex_gap": GAP(16), "width": S(20, '%'), "width_tablet": S(22, '%'), "width_mobile": S(100, '%')}, [
         H('ติดตามเรา', 'h2', '#FFFFFF', 17, 600, HEAD, 1.4),
-        ICON_LIST([('ธรี.เอส.เอ็น.อิเล็คทริค', 'fab fa-facebook', None, False), ('@379wstnz', 'fab fa-line', LINE, True)],
+        ICON_LIST([('ธรี.เอส.เอ็น.อิเล็คทริค', 'fab fa-facebook', None, False), ('@tsnelectric', 'fab fa-line', LINE, True)],
                   '#D6D7DC', OR, 15, gap=12, extra={"text_indent": S(12)})])
     row = C({"flex_direction": "row", "flex_wrap": "wrap", "flex_justify_content": "space-between", "flex_gap": GAP(32), "width": S(100, '%')}, [c1, c2, c3])
     copy = C({"flex_gap": GAP(4), "width": S(100, '%'), "padding": D(24, 0, 0, 0), "border_border": "solid", "border_width": D(1, 0, 0, 0), "border_color": LINE_C}, [
